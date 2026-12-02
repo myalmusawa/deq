@@ -20,8 +20,20 @@ np.savetxt(DATA / "harvest_points.csv", np.array(rows),
 print("max growth", r * K / 4, "at P =", K / 2)
 print("equilibria for h = 100:", [round(float(p), 1) for p, h in rows[:2]])
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["harvest_points.csv", "logistic_rate.csv"])
+from deqplot import *
+fig, ax = figure("1.4.4", size=(6.4, 4))
+g = read(DATA / "logistic_rate.csv")
+ax.plot(g["P"], g["g"], color=FISH, lw=2.2)
+for h, colour, ls in ((150, "0.5", "--"), (125, ORANGE, "-"), (100, BLUE, "-")):
+    ax.plot([0, 1000], [h, h], color=colour, ls=ls, lw=1.4)
+    ax.text(1010, h, f"$h={h}$", color=colour, va="center")
+pts = read(DATA / "harvest_points.csv")
+ax.plot(pts["P"], pts["h"], "o", color=INK, ms=4.5)
+ax.text(905, 62, "$g(P)$", color=FISH, va="center")
+ax.plot([500, 500], [0, 125], color="0.5", ls=":", lw=1)
+ax.set(xlim=(0, 1080), ylim=(0, 170), xticks=[0, 250, 500, 750, 1000], yticks=[0, 50, 100, 125, 150],
+       xlabel="stock $P$ (tonnes)", ylabel="tonnes/year")
+left(ax)
+show(fig)

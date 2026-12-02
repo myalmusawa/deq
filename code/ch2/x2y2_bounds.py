@@ -35,8 +35,22 @@ print(f"no blow-up before a     = {a:.4f}")
 print(f"blow-up (y = 1e6) near  = {xstar:.4f}")
 print(f"blow-up before 1 + pi/2 = {1 + np.pi / 2:.4f}")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["x2y2_lower.csv", "x2y2_solution.csv", "x2y2_upper.csv"])
+from deqplot import *
+fig, ax = figure("2.1.4", size=(6.4, 4))
+up, low, sol = (read(DATA / f"x2y2_{n}.csv") for n in ("upper", "lower", "solution"))
+ax.plot(up["x"], up["y"], color=BLUE, ls="--", lw=1.6)
+ax.plot(low["x"], low["y"], color=ORANGE, ls="--", lw=1.6)
+ax.plot(sol["x"], sol["y"], color=COFFEE, lw=2.2)
+ax.axvline(np.sqrt(np.pi / 2), color=BLUE, ls=":", lw=1.4)
+ax.axvline(1 + np.pi / 2, color=ORANGE, ls=":", lw=1.4)
+box = dict(fc="white", ec="none", pad=1)
+ax.text(1.2, 6.4, "$w=a\\tan ax$", color=BLUE, ha="right", va="center", bbox=box)
+ax.text(1.93, 6.4, "$y(x)$", color=COFFEE, ha="right", va="center", bbox=box)
+ax.text(2.12, 1.45, "$z=\\tan(x-1)$", color=ORANGE, va="top", bbox=box)
+ax.text(1.27, 8.4, "$\\sqrt{\\pi/2}$", color=BLUE, fontsize=8, va="center", bbox=box)
+ax.text(2.55, 8.4, "$1+\\pi/2$", color=ORANGE, fontsize=8, ha="right", va="center", bbox=box)
+ax.set(xlim=(0, 3), ylim=(0, 9), xticks=[0, 0.5, 1, 1.5, 2, 2.5], yticks=range(0, 9, 2), xlabel="$x$", ylabel="$y$")
+left(ax)
+show(fig)

@@ -60,8 +60,28 @@ pd.DataFrame({"year": d.year, "P": P,
               "res_logistic": (P - logistic(t, *pl)) * 1000}).to_csv(
     DATA / "jazan_fit_points.csv", index=False, float_format="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["jazan_fit_curves.csv", "jazan_fit_points.csv"])
+from deqplot import *
+fig, ax = figure("4.5.1", 1, 2, size=(9.6, 3.8), gridspec_kw=dict(width_ratios=[1.5, 1]))
+L, R = ax
+c, p = read(DATA / "jazan_fit_curves.csv"), read(DATA / "jazan_fit_points.csv")
+L.axvspan(2010, 2022, color="#E7E4D8", alpha=0.6, lw=0)
+for col in ("K2", "K10"):
+    L.plot(c["year"], c[col], color=TEAL, alpha=0.45, ls="--", lw=1.2)
+L.plot(c["year"], c["malthus"], color=ORANGE, lw=1.8)
+L.plot(c["year"], c["logistic"], color=TEAL, lw=1.8)
+L.plot(p["year"], p["P"], "o", color=INK, ms=2.5)
+for y, text, colour in ((2.53, "Malthus", ORANGE), (1.94, "logistic", TEAL), (2.35, "$K=10$", TEAL), (1.68, "$K=2$", TEAL)):
+    L.text(2060.5, y, text, color=colour, fontsize=8, va="center")
+L.text(2016, 2.5, "data", color="0.4", fontsize=8, ha="center")
+L.set(xlim=(2010, 2060), ylim=(0.6, 2.7), xticks=[2010, 2022, 2040, 2060], yticks=[1, 1.5, 2, 2.5],
+      xlabel="year", ylabel="millions")
+R.axhline(0, color="0.65", lw=1)
+R.plot(p["year"], p["res_malthus"], "-o", color=ORANGE, ms=3, lw=1.4)
+R.plot(p["year"], p["res_logistic"], "-s", color=TEAL, ms=3, lw=1.4)
+R.set(xlim=(2010, 2022), ylim=(-4.5, 5), xticks=[2010, 2014, 2018, 2022], yticks=range(-4, 5, 2),
+      xlabel="year", ylabel="residual (thousands)")
+for x in ax:
+    left(x)
+show(fig)

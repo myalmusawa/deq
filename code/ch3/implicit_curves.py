@@ -19,8 +19,20 @@ np.savetxt(DATA / "implicit_solution.csv", np.c_[np.cbrt(3 * yy - yy**3), yy],
            delimiter=",", header="x,y", comments="", fmt="%.5f")
 print("the solution through (0,0) lives on |x| <", round(2 ** (1 / 3), 4))
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["implicit_curves.csv", "implicit_solution.csv"])
+from deqplot import *
+fig, ax = figure("3.1.1", size=(5.6, 5))
+for y in (1, -1):
+    ax.axhline(y, color=ORANGE, ls="--", lw=1, alpha=0.7)
+cur = read(DATA / "implicit_curves.csv")
+for col in ("c0", "c2", "c4", "c6", "c8"):
+    ax.plot(cur[col], cur["y"], color="0.6", lw=1)
+sol = read(DATA / "implicit_solution.csv")
+ax.plot(sol["x"], sol["y"], color=TEAL, lw=2.4)
+ax.plot([0], [0], "o", color=TEAL, ms=5)
+for p in ((1.26, 1), (-1.26, -1)):
+    ax.plot(*p, "o", mfc="white", mec=TEAL, mew=1.3, ms=6)
+ax.set(xlim=(-2.3, 2.3), ylim=(-2.4, 2.4), xticks=[-2, -1, 1, 2], yticks=[-2, -1, 1, 2])
+middle(ax)
+show(fig)

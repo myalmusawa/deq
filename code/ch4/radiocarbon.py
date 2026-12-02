@@ -33,8 +33,41 @@ err = tauL * d["activity_err"] / d["activity"]
 np.savetxt(DATA / "libby_found.csv", np.c_[d["known_age"], d["known_err"], found, err],
            delimiter=",", header="known,known_err,found,found_err", comments="", fmt="%.1f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["c14_fraction.csv", "libby_found.csv"])
+from deqplot import *
+F = read(DATA / "c14_fraction.csv")
+# Figure 4.2.1: the fraction left, on a log scale (left) and in half-lives (right)
+fig, ax = figure("4.2.1", 1, 2, size=(9.4, 3.8))
+L, R = ax
+L.axvspan(38000, 50000, ymax=np.log(0.0062 / 0.001) / np.log(1.3 / 0.001), color="#E7E4D8", lw=0)
+L.semilogy(F["t"], F["F"], color=TEAL, lw=2)
+L.text(44000, 0.00102, "near the limit\nof measurement", fontsize=7, ha="center", va="bottom")
+L.set(xlim=(0, 50000), ylim=(0.001, 1.3), xticks=range(0, 50001, 10000), xticklabels=["0", "10", "20", "30", "40", "50"],
+      xlabel="thousand years", ylabel="$F$")
+T = 5730
+for k in (1, 2, 3):
+    R.plot([k * T, k * T, 0], [0, 0.5**k, 0.5**k], color="0.7", ls=":", lw=1)
+keep = F["t"] <= 30000
+R.plot(F["t"][keep], F["F"][keep], color=TEAL, lw=2)
+R.plot([0, 4844, 4844], [0.5566, 0.5566, 0], color=ORANGE, ls="--", lw=1.2)
+R.plot([4844], [0.5566], "o", color=ORANGE, ms=4)
+R.text(5000, 0.566, "$F\\approx0.557,\\ \\ t\\approx4844$", color=ORANGE, fontsize=8, va="bottom")
+R.set(xlim=(0, 30000), ylim=(0, 1.08), xticks=[0, T, 2 * T, 3 * T, 4 * T], xticklabels=["0", "$T$", "$2T$", "$3T$", "$4T$"],
+      yticks=[0, 0.125, 0.25, 0.5, 1], yticklabels=["0", "1/8", "1/4", "1/2", "1"], xlabel="$t$", ylabel="$F$")
+for x in ax:
+    left(x)
+show(fig)
+
+# Figure 4.2.2: ages from radiocarbon against known ages (Libby's checks)
+fig, ax = figure("4.2.2", size=(5.6, 4.4))
+d = read(DATA / "libby_found.csv")
+ax.plot([0, 5500], [0, 5500], color="0.6", ls="--", lw=1)
+ax.errorbar(d["known"], d["found"], xerr=d["known_err"], yerr=d["found_err"], fmt="o", color=TEAL, ms=4,
+            ecolor=TEAL, elinewidth=0.8, capsize=0)
+ax.text(1450, 1020, "tree rings", color=ORANGE, fontsize=8, va="top")
+ax.text(5300, 5250, "perfect agreement", color="0.5", fontsize=8, ha="right", va="bottom", rotation=37)
+ax.set(xlim=(0, 5500), ylim=(0, 5500), xticks=range(0, 5001, 1000), yticks=range(0, 5001, 1000),
+       xlabel="known age", ylabel="computed age")
+left(ax)
+show(fig)

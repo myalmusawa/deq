@@ -44,8 +44,20 @@ tc = tc[cup(tc) <= 46]                      # the cup enters the picture when it
 np.savetxt(DATA / "balcony_cup.csv", np.c_[tc, cup(tc)], delimiter=",",
            header="t,T", comments="", fmt="%.4f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["balcony_air.csv", "balcony_cup.csv", "balcony_tank.csv"])
+from deqplot import *
+fig, ax = figure("3.2.1", size=(6.6, 3.8))
+air, tank, cup = (read(DATA / f"balcony_{n}.csv") for n in ("air", "tank", "cup"))
+ax.plot(air["t"], air["A"], color="0.5", ls="--", lw=1.6)
+ax.plot(tank["t"], tank["T"], color=TANK, lw=2)
+ax.plot(cup["t"], cup["T"], color=COFFEE, lw=1.8)
+ax.annotate("$T(10)=88$", xy=(10.3, 45.4), xytext=(11.6, 44.6), color=COFFEE, fontsize=8, va="center",
+            arrowprops=dict(arrowstyle="->", color=COFFEE))
+ax.plot([15, 15], [25, 38.5], color="0.55", ls=":")
+ax.plot([18.51, 18.51], [25, 36.18], color=TANK, ls=":")
+ax.annotate("", xy=(18.51, 26.4), xytext=(15, 26.4), arrowprops=dict(arrowstyle="<->", color="0.4"))
+ax.text(16.75, 26.6, "$3.5$", fontsize=8, ha="center", va="bottom")
+ax.set(xlim=(0, 24), ylim=(25, 46), xticks=range(0, 25, 3), yticks=[26.7, 32.6, 38.5], xlabel="$t$", ylabel="$T$")
+left(ax)
+show(fig)

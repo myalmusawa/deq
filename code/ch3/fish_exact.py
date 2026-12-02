@@ -33,12 +33,22 @@ for P0 in (250, 270, 275, 280, 300, 600, 950):
     np.savetxt(DATA / f"fish_exact_{P0}.csv", np.c_[T, np.maximum(P(T, P0), 0)],
                delimiter=",", header="t,P", comments="", fmt="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, [
-        "fish_exact_250.csv", "fish_exact_270.csv",
-        "fish_exact_275.csv", "fish_exact_280.csv",
-        "fish_exact_300.csv", "fish_exact_600.csv",
-        "fish_exact_950.csv"])
+from deqplot import *
+fig, ax = figure("3.1.2", size=(6.4, 3.8))
+for P in (723.6, 276.4):
+    ax.axhline(P, color="0.65", ls="--", lw=1)
+for path in DATA.glob("fish_exact_*.csv"):
+    P0 = int(path.stem.split("_")[-1])
+    d = read(path)
+    ax.plot(d["t"], d["P"], color=EPID if P0 < 276.4 else FISH, lw=1.6)
+for t0 in (8.61, 14.76, 21.52):
+    ax.plot([t0], [0], "o", color=EPID, ms=4)
+    ax.text(t0 + 0.3, 15, f"${t0:.1f}$", fontsize=8, va="bottom")
+ax.plot([34.43], [700], "o", color=FISH, ms=4)
+ax.text(34.7, 690, "$(34.4,\\ 700)$", fontsize=8, va="top")
+ax.set(xlim=(0, 40), ylim=(0, 1000), xticks=range(0, 41, 10), yticks=[0, 276.4, 500, 723.6, 1000],
+       yticklabels=["0", "276", "500", "724", "1000"], xlabel="$t$", ylabel="$P$")
+left(ax)
+show(fig)

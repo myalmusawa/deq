@@ -23,8 +23,16 @@ np.savetxt(DATA / "x2y2_isoclines.csv", np.c_[x - du / 2, y - dv / 2, du, dv],
            delimiter=",", header="x,y,u,v", comments="", fmt="%.5f")
 print("segments:", len(rows))
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["x2y2_isoclines.csv"])
+from deqplot import *
+fig, ax = figure("2.1.1", size=(5, 5))
+th = np.linspace(0, 2 * np.pi, 200)
+for r, label in ((0.5, "1/4"), (1, "1"), (1.5, "9/4"), (2, "4")):
+    ax.plot(r * np.cos(th), r * np.sin(th), color=TEAL, ls="--", lw=1, alpha=0.8)
+    ax.text(0.72 * r, 0.72 * r, f"${label}$", color=TEAL, fontsize=8, ha="center", va="center",
+            bbox=dict(fc="white", ec="none", pad=0.5))
+field(ax, DATA / "x2y2_isoclines.csv", color=INK, lw=1.1)
+ax.set(xlim=(-2.3, 2.3), ylim=(-2.3, 2.3), xticks=[-2, -1, 1, 2], yticks=[-2, -1, 1, 2], aspect="equal")
+middle(ax)
+show(fig)

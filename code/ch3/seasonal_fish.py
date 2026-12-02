@@ -27,8 +27,15 @@ t = np.linspace(0, 8, 1601)
 np.savetxt(DATA / "seasonal_fish.csv", np.c_[t, K(t), P(t, 300), P(t, 1250)],
            delimiter=",", header="t,K,P300,P1250", comments="", fmt="%.4f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["seasonal_fish.csv"])
+from deqplot import *
+fig, ax = figure("3.4.2", size=(6.4, 3.6))
+d = read(DATA / "seasonal_fish.csv")
+ax.plot(d["t"], d["K"], color="0.55", ls="--", lw=1.2)
+for col in ("P300", "P1250"):
+    ax.plot(d["t"], d[col], color=FISH, lw=2)
+ax.text(6.3, 1255, "$K(t)$", fontsize=8, va="bottom")
+ax.set(xlim=(0, 8), ylim=(0, 1400), xticks=[0, 2, 4, 6, 8], yticks=[0, 500, 833, 1000, 1250], xlabel="$t$", ylabel="$P$")
+left(ax)
+show(fig)

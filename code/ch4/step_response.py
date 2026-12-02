@@ -36,8 +36,33 @@ print(f"4-hour pulse: peak {peak:.3f}; back within 0.1 of 40 at t = {240 + tau *
 for d in (30, 60, 240):
     print(f"pulse of {d:3d} min raises the tank by {2 * (1 - np.exp(-d / tau)):.3f} (2 d/tau = {2 * d / tau:.2f})")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["pulse.csv", "step.csv"])
+from deqplot import *
+fig, ax = figure("4.1.2", 1, 2, size=(9.4, 3.8))
+p, s = read(DATA / "pulse.csv"), read(DATA / "step.csv")
+L, R = ax
+L.plot([-100, 0, 0, 240, 240, 1200], [40, 40, 42, 42, 40, 40], color="0.55", ls="--", lw=1.4)
+L.plot(np.r_[-100, p["t"]], np.r_[40, p["c"]], color=TANK, lw=2)
+L.plot([240], [41.398], "o", color=TANK, ms=4)
+L.text(255, 41.42, "$41.40$", color=TANK, va="bottom")
+L.text(120, 42.02, "incoming water", color="0.4", fontsize=8, ha="center", va="bottom")
+L.set(xlim=(-100, 1200), xticks=[0, 240, 600, 1200])
+R.axhline(42, color="0.7", ls="--", lw=1)
+R.plot(s["t"], s["c"], color=TANK, lw=2)
+R.plot([0, 200], [40, 42], color=ORANGE, lw=1.4)
+R.plot([200, 400], [41.2642, 42], color=ORANGE, lw=1.4)
+R.plot([200, 400], [42, 42], "o", color=ORANGE, ms=3)
+R.plot([200, 600], [41.2642, 41.9004], "o", color=TANK, ms=4)
+for x0, y0 in ((200, 41.2642), (600, 41.9004)):
+    R.plot([x0, x0], [39.6, y0], color="0.6", ls=":", lw=1)
+R.text(205, 41.24, "$41.26$", color=TANK, va="top")
+R.text(605, 41.86, "$41.90$", color=TANK, va="top")
+for x0 in (0, 200):
+    R.annotate("", xy=(x0 + 200, 42.25), xytext=(x0, 42.25), arrowprops=dict(arrowstyle="<->", color=ORANGE))
+    R.text(x0 + 100, 42.28, "$\\tau$", fontsize=8, ha="center", va="bottom")
+R.set(xlim=(0, 1000), xticks=[0, 200, 400, 600, 1000])
+for a in ax:
+    a.set(ylim=(39.6, 42.5), yticks=[40, 41, 42], xlabel="$t$", ylabel="$c$")
+    left(a)
+show(fig)

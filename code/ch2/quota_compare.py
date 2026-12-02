@@ -25,8 +25,21 @@ for h in (120, 130):
 a, d = 0.0005, 5.0
 print(f"bottleneck 600 -> 400: {2 / np.sqrt(a * d) * np.arctan(100 * np.sqrt(a / d)):.1f} years")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["quota_120.csv", "quota_130.csv"])
+from deqplot import *
+fig, ax = figure("2.3.1", size=(6.4, 4))
+ax.axhspan(400, 600, color="#E7E4D8", alpha=0.7, lw=0)
+ax.axhline(600, color="0.6", ls="--", lw=1.4)
+ax.axhline(500, color=TEAL, ls=":", lw=1.4)
+for h, colour in ((120, FISH), (130, EPID)):
+    d = read(DATA / f"quota_{h}.csv")
+    ax.plot(d["t"], d["P"], color=colour, lw=2.2)
+box = dict(fc="white", ec="none", pad=1)
+ax.text(44, 612, "$h=120$", color=FISH, ha="center", va="bottom", bbox=box)
+ax.text(44.5, 250, "$h=130$", color=EPID, ha="right", va="center", bbox=box)
+ax.text(55.5, 500, "where the equilibrium was", color=TEAL, fontsize=8, va="center")
+ax.set(xlim=(0, 55), ylim=(0, 800), xticks=range(0, 51, 10), yticks=[0, 200, 400, 500, 600, 724],
+       xlabel="time $t$ (years)", ylabel="stock $P$ (tonnes)")
+left(ax)
+show(fig)

@@ -29,8 +29,16 @@ np.savetxt(DATA / "barrier_solutions.csv", np.c_[tuple(cols)], delimiter=",",
            header="x,a,b,c,d,e", comments="", fmt="%.5f")
 print("largest |y| reached:", max(np.abs(c).max() for c in cols[1:]))
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["barrier_field.csv", "barrier_solutions.csv"])
+from deqplot import *
+fig, ax = figure("2.5.3", size=(6.4, 3.6))
+field(ax, DATA / "barrier_field.csv", color="0.65")
+for y in (1, -1):
+    ax.axhline(y, color=ORANGE, lw=2.4)
+d = read(DATA / "barrier_solutions.csv")
+for col in "abcde":
+    ax.plot(d["x"], d[col], color=TEAL, lw=1.6)
+ax.set(xlim=(-6, 6), ylim=(-1.6, 1.6), xticks=[-6, -4, -2, 2, 4, 6], yticks=[-1, 1])
+middle(ax)
+show(fig)

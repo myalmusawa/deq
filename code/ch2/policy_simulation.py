@@ -22,8 +22,19 @@ for name, catch in policies.items():
           f"P(60) = {s.sol(60)[0]:.0f}"
     print(f"{name}: P(10) = {s.sol(10)[0]:.0f}, {end}")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["policy_e025.csv", "policy_q100.csv", "policy_q125.csv"])
+from deqplot import *
+fig, ax = figure("2.6.2", size=(6.4, 3.9))
+for name, colour in (("q125", EPID), ("q100", "0.45"), ("e025", ORANGE)):
+    d = read(DATA / f"policy_{name}.csv")
+    keep = d["t"] <= 40
+    ax.plot(d["t"][keep], d["P"][keep], color=colour, lw=2.2)
+box = dict(fc="white", ec="none", pad=1)
+ax.text(8.4, 90, "quota 125", color=EPID, va="center", bbox=box)
+ax.text(30, 505, "quota 100: on the edge", color="0.35", ha="center", va="bottom", bbox=box)
+ax.text(30, 368, "effort 0.25", color=ORANGE, ha="center", va="top", bbox=box)
+ax.set(xlim=(0, 40), ylim=(0, 560), xticks=range(0, 41, 10), yticks=[0, 125, 250, 375, 500],
+       xlabel="time $t$ (years)", ylabel="stock $P$ (tonnes)")
+left(ax)
+show(fig)

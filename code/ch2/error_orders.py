@@ -31,8 +31,17 @@ np.savetxt(DATA / "error_orders.csv", np.array(rows), delimiter=",",
 for r in rows:
     print(" ".join(f"{v:.3e}" for v in r))
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["error_orders.csv"])
+from deqplot import *
+fig, ax = figure("2.4.3", size=(6.4, 4.2))
+e = read(DATA / "error_orders.csv")
+for col, colour, marker, name, y in (("euler", COFFEE, "o", "Euler", 22), ("heun", TEAL, "s", "improved Euler", 1.2),
+                                     ("rk4", ORANGE, "^", "Runge-Kutta", 0.045)):
+    ax.loglog(e["h"], e[col], color=colour, marker=marker, ms=4, lw=2)
+    ax.text(11, y, name, color=colour, va="center")
+ax.axhline(0.5, color="0.55", ls=":", lw=1)
+ax.text(0.021, 0.5, "$0.5$", fontsize=8, va="bottom")
+ax.set(xlim=(0.02, 10), ylim=(1e-12, 50), yticks=[1e-12, 1e-9, 1e-6, 1e-3, 1], xlabel="$h$", ylabel="error")
+left(ax)
+show(fig)

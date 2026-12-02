@@ -16,8 +16,20 @@ np.savetxt(DATA / "coffee_family.csv", np.c_[t, *cols], delimiter=",",
            header=header, comments="", fmt="%.4f")
 print(header)
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["coffee_family.csv"])
+from deqplot import *
+d = read(DATA / "coffee_family.csv")
+fig, ax = figure("1.2.4", size=(6.4, 4))
+for col in ("C40", "C16", "Cm10"):
+    ax.plot(d["t"], d[col], color="0.6", lw=1.4)
+ax.plot(d["t"], d["C64"], color=COFFEE, lw=2.2)
+ax.plot(d["t"], d["Cm19"], color=BLUE, lw=2.2)
+ax.plot(d["t"], d["C0"], color=ORANGE, lw=2.2, ls="--")
+ax.text(3, 78, "our cup: $C=64$", color=COFFEE, va="bottom")
+ax.text(13, 9, "juice can: $C=-19$", color=BLUE, va="top", bbox=dict(fc="white", ec="none", pad=1))
+ax.text(30.3, 24, "$C=0$", color=ORANGE, va="center")
+ax.set(xlim=(0, 31), ylim=(0, 95), xticks=range(0, 31, 5), yticks=range(0, 81, 20),
+       xlabel="time $t$ (min)", ylabel="temperature $T$")
+left(ax, grid=True)
+show(fig)

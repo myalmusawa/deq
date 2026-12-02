@@ -21,12 +21,19 @@ for P0 in (60, 160, 250, 270, 280, 350, 450, 600, 900, 1120):
         print(f"P(0) = {P0:4d}: P(5) = {s.sol(5)[0]:6.1f}, P(10) = {s.sol(10)[0]:6.1f},"
               f" P(20) = {s.sol(20)[0]:6.1f}")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, [
-        "fish_P1120.csv", "fish_P160.csv", "fish_P250.csv",
-        "fish_P270.csv", "fish_P280.csv", "fish_P350.csv",
-        "fish_P450.csv", "fish_P60.csv", "fish_P600.csv",
-        "fish_P900.csv"])
+from deqplot import *
+fig, ax = figure("2.2.2", size=(6.4, 4))
+for P, ls, colour in ((723.6, "--", "0.6"), (276.4, "--", "0.6"), (500, ":", TEAL)):
+    ax.axhline(P, color=colour, ls=ls, lw=1.4)
+for path in DATA.glob("fish_P*.csv"):
+    P0 = int(path.stem[6:])
+    d = read(path)
+    ax.plot(d["t"], d["P"], color=EPID if P0 < 276.4 else FISH, lw=1.6)
+ax.text(24.6, 535, "inflection line", color=TEAL, fontsize=8, ha="right", va="center",
+        bbox=dict(fc="white", ec="none", pad=0.5))
+ax.set(xlim=(0, 25), ylim=(0, 1150), xticks=range(0, 26, 5), yticks=[0, 276.4, 500, 723.6, 1000],
+       yticklabels=["0", "276", "500", "724", "1000"], xlabel="time $t$ (years)", ylabel="stock $P$ (tonnes)")
+left(ax)
+show(fig)

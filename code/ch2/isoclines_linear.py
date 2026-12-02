@@ -22,8 +22,21 @@ cols = [x] + [2 * x - 2 + C * np.exp(-x) for C in (-2, -0.6, 0.6, 2, 3.5)]
 np.savetxt(DATA / "lin_solutions.csv", np.c_[tuple(cols)], delimiter=",",
            header="x,a,b,c,d,e", comments="", fmt="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["lin_field.csv", "lin_solutions.csv"])
+from deqplot import *
+fig, ax = figure("2.1.2", size=(6.4, 4))
+field(ax, DATA / "lin_field.csv")
+xs = np.array([-1, 4])
+for c in (0, 1, 3, 4):
+    ax.plot(xs, 2 * xs - c, color=TEAL, ls="--", lw=1, alpha=0.6)
+sol = read(DATA / "lin_solutions.csv")
+for col in "abcde":
+    ax.plot(sol["x"], sol[col], color=COFFEE, lw=1.6, alpha=0.8)
+ax.plot(xs, 2 * xs - 2, color=ORANGE, lw=2.4)
+for x0, y0, text in ((3.62, 6.85, "$c=0$"), (3.85, 4.2, "$c=3$")):
+    ax.text(x0, y0, text, color=TEAL, fontsize=8, ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.5))
+ax.text(2.62, 2.55, "$y=2x-2$", color=ORANGE, fontsize=8, va="center", bbox=dict(fc="white", ec="none", pad=0.5))
+ax.set(xlim=(-1, 4), ylim=(-4, 7), xticks=[1, 2, 3, 4], yticks=[-2, 2, 4, 6])
+middle(ax)
+show(fig)

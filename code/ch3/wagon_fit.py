@@ -1,4 +1,4 @@
-# Figures 3.6.1 and 3.6.2 -- 222 published readings of a mug of hot water cooling for 221 minutes
+# Figure 3.6.1 (both panels) -- 222 published readings of a mug of hot water cooling for 221 minutes
 # (Stan Wagon, data set CoolingWater in the R package mosaicData; see the data sources).
 # The data do not give the room temperature; we assume Ta = 22 C and check 20 and 24 as well.
 # Model 1 (Newton):    u' = -k u,            u = T - Ta.
@@ -57,8 +57,21 @@ np.savetxt(DATA / "wagon_points.csv", np.c_[t[::3], T[::3]], delimiter=",", head
 print("local k from", round(loc[0], 4), "near", round(float(T[5]), 1), "C to", round(loc[-1], 4),
       "near", round(float(np.interp(centres[-1], t, T)), 1), "C")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["wagon_fits.csv", "wagon_localk.csv", "wagon_points.csv"])
+from deqplot import *
+fig, ax = figure("3.6.1", 1, 2, size=(9, 3.8), gridspec_kw=dict(width_ratios=[1.4, 1]))
+pts, fit, lk = (read(DATA / f"wagon_{n}.csv") for n in ("points", "fits", "localk"))
+ax[0].axhline(22, color="0.6", ls=":", lw=1)
+ax[0].plot(pts["t"], pts["T"], "o", color="0.4", ms=2.2)
+ax[0].plot(fit["t"], fit["newton"], color=ORANGE, ls="--", lw=1.6)
+ax[0].plot(fit["t"], fit["bern"], color=COFFEE, lw=1.6)
+ax[0].set(xlim=(0, 225), ylim=(15, 100), xticks=range(0, 201, 50), yticks=range(20, 101, 20), xlabel="$t$", ylabel="$T$")
+TT = np.array([22, 90])
+ax[1].plot(lk["T"], lk["k"], "o", color="0.35", ms=3.5)
+ax[1].plot(TT, a + b * (TT - 22), color=COFFEE, lw=1.6)
+ax[1].plot(TT, [pn[1]] * 2, color=ORANGE, ls="--", lw=1.6)
+ax[1].set(xlim=(20, 90), ylim=(0, 0.036), xticks=[30, 50, 70, 90], yticks=[0, 0.01, 0.02, 0.03], xlabel="$T$", ylabel="$k$")
+for x in ax:
+    left(x)
+show(fig)

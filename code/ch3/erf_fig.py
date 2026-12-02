@@ -19,8 +19,17 @@ np.savetxt(DATA / "erf_solutions.csv", np.c_[tuple(cols)], delimiter=",",
            header=",".join(names), comments="", fmt="%.5f")
 print("separating solution at x = 3:", round(float(-c * np.exp(9) * erfc(3)), 5))
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["erf_solutions.csv"])
+from deqplot import *
+fig, ax = figure("3.2.2", size=(5.8, 4.2))
+d = read(DATA / "erf_solutions.csv")
+for col in ("s0", "s1", "s2"):
+    ax.plot(d["x"], d[col], color=EPID, lw=1.6, alpha=0.9)
+for col in ("s3", "s4", "s5", "s6"):
+    ax.plot(d["x"], d[col], color=TEAL, lw=1.6)
+ax.plot(d["x"], d["sep"], color=ORANGE, lw=2.4)
+ax.plot([0], [-0.8862], "o", color=ORANGE, ms=5)
+ax.set(xlim=(0, 3), ylim=(-3, 3), xticks=[1, 2, 3], yticks=[-2, -1, 1, 2])
+middle(ax)
+show(fig)

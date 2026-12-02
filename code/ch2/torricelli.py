@@ -12,8 +12,18 @@ for ts in (2, 4, 6, 8, 10):
 np.savetxt(DATA / "torricelli.csv", np.c_[tuple(cols)], delimiter=",",
            header="t,e2,e4,e6,e8,e10", comments="", fmt="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["torricelli.csv"])
+from deqplot import *
+fig, ax = figure("2.5.1", size=(6.4, 3.8))
+d = read(DATA / "torricelli.csv")
+for col in ("e2", "e4", "e6", "e8"):
+    ax.plot(d["t"], d[col], color=TEAL, lw=1.6)
+ax.plot(d["t"], d["e10"], color=TANK, lw=2.4)
+ax.plot([11], [0], "o", color=ORANGE, ms=6)
+ax.annotate("found it\nempty", xy=(11.1, 0.9), xytext=(11.4, 6), color=ORANGE, fontsize=8, ha="center",
+            va="bottom", arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.4))
+ax.set(xlim=(0, 12.5), ylim=(-1, 27), xticks=range(0, 13, 2), yticks=range(0, 26, 5),
+       xlabel="time $t$ (min)", ylabel="height $h$ (cm)")
+left(ax)
+show(fig)

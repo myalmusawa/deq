@@ -19,8 +19,16 @@ cols.append(sol.sol(xs)[0])
 np.savetxt(DATA / "picard_iterates.csv", np.c_[tuple(cols)], delimiter=",",
            header="x,p1,p2,p3,p4,y", comments="", fmt="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["picard_iterates.csv"])
+from deqplot import *
+fig, ax = figure("2.5.2", size=(6.4, 4))
+d = read(DATA / "picard_iterates.csv")
+ax.plot(d["x"], d["y"], color=COFFEE, lw=2.8)
+for k, (alpha, y) in enumerate(((0.35, 2.05), (0.55, 3.2), (0.75, 4.45), (1.0, 5.6)), start=1):
+    ax.plot(d["x"], d[f"p{k}"], color=TEAL, alpha=alpha, lw=1.6)
+    ax.text(1.96, y, f"$\\phi_{k}$", color=TEAL, alpha=max(alpha, 0.6), fontsize=9, va="center")
+ax.text(1.74, 6.4, "$y(x)$", color=COFFEE, ha="right", va="center")
+ax.set(xlim=(0, 1.95), ylim=(0, 7), xticks=[0, 0.5, 1, 1.5], yticks=[0, 2, 4, 6], xlabel="$x$", ylabel="$y$")
+left(ax)
+show(fig)

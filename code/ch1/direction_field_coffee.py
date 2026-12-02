@@ -31,8 +31,19 @@ np.savetxt(DATA / "coffee_ivp.csv", np.c_[t, Ta + (T0 - Ta) * np.exp(-k * t)],
            delimiter=",", header="t,T", comments="", fmt="%.4f")
 print(slope.size, "segments")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["coffee_field.csv", "coffee_ivp.csv", "coffee_tangent.csv"])
+from deqplot import *
+fig, ax = figure("1.3.3", size=(6.4, 4))
+field(ax, DATA / "coffee_field.csv", color="0.6")
+ax.axhline(24, color=ORANGE, ls="--", lw=1.6, xmax=1)
+tan = read(DATA / "coffee_tangent.csv")
+ax.plot(tan["t"], tan["T"], color=COFFEE, ls="--", lw=1.6)
+ax.plot([10], [30.4], "o", color=COFFEE, ms=4)
+ax.text(10.6, 30.4, "$(10,\\ 30.4)$", color=COFFEE, va="center", bbox=dict(fc="white", ec="none", pad=1))
+ax.plot([0], [88], "o", color=COFFEE)
+ax.text(1.2, 93, "$(0,88)$", color=COFFEE, va="center", bbox=dict(fc="white", ec="none", pad=1))
+ax.set(xlim=(0, 31), ylim=(0, 100), xticks=range(0, 31, 5), yticks=range(0, 101, 20),
+       xlabel="time $t$ (min)", ylabel="temperature $T$")
+left(ax)
+show(fig)

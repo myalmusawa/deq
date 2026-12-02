@@ -66,8 +66,29 @@ print("June-December inflow of each year:", {int(y): round(r[order[:7]].sum(), 1
       " mean", round(mean[:7].sum(), 1))
 print(f"Aramco World 1974: 2,507,000,000 ft^3 = {2.507e9 * 0.0283168466 / 1e6:.1f} million m^3")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["dam_year.csv"])
+from deqplot import *
+fig, ax = figure("4.6.2", 1, 2, size=(9.6, 3.8))
+L, R = ax
+d = read(DATA / "dam_year.csv")
+L.axhline(38.8, color="0.75", ls="--", lw=1)
+R.axhspan(0, 0.25, color=GREEN, alpha=0.12, lw=0)
+R.axhline(0.25, color=GREEN, ls="--", lw=1)
+for a, v in ((L, "V"), (R, "c")):
+    for year in (1959, 1960, 1962):
+        a.plot(d["t"], d[f"{v}{year}"], color=TANK, alpha=0.35, lw=1.6)
+    for year in (1954, 1961):
+        a.plot(d["t"], d[f"{v}{year}"], color=TANK, lw=1.9)
+    a.plot(d["t"], d[f"{v}mean"], color=INK, ls="--", lw=1.8)
+    a.set_xlim(0, 214)
+    a.set_xticks([0, 61, 122, 183], ["June", "August", "October", "December"], fontsize=8)
+    left(a)
+L.text(180, 39.0, "full", color="0.4", fontsize=8, ha="center", va="bottom")
+L.set(ylim=(20, 42), yticks=[20, 25, 30, 35, 38.8], ylabel="$V$")
+for y, text, colour, alpha in ((0.43, "1962", TANK, 0.6), (0.37, "1960", TANK, 0.6), (0.31, "1959", TANK, 0.6),
+                               (0.18, "mean", INK, 1), (0.095, "1961", TANK, 1), (0.025, "1954", TANK, 1)):
+    R.text(215, y, text, color=colour, alpha=alpha, fontsize=8, va="center")
+R.text(4, 0.03, "safe limit (assumed)", color=GREEN, fontsize=8, va="bottom")
+R.set(ylim=(0, 1.1), yticks=[0, 0.25, 0.5, 0.75, 1], ylabel="$c/c_0$")
+show(fig)

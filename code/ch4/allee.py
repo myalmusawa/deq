@@ -1,4 +1,4 @@
-# Figure 4.3.2 -- logistic growth and growth with an Allee threshold (illustrative values):
+# Figure 4.3.3 -- logistic growth and growth with an Allee threshold (illustrative values):
 #   logistic:  P' = r P (1 - P/K)
 #   Allee:     P' = r P (1 - P/K) (P - A)/(K - A),   r = 0.5 per year, K = 1000 t, A = 100 t.
 # The extra factor is 1 at K, 0 at the threshold A and negative below it.
@@ -22,10 +22,30 @@ for P0 in (60, 90, 110, 300):
 Pm = P[np.argmax(allee(P))]
 print(f"largest Allee growth {allee(Pm):.1f} t/yr at P = {Pm:.0f}; logistic {logi(500):.1f} at 500")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, [
-        "allee_P110.csv", "allee_P300.csv", "allee_P60.csv",
-        "allee_P90.csv", "allee_rates.csv"])
+from deqplot import *
+fig, ax = figure("4.3.3", 1, 2, size=(9.4, 3.8))
+L, R = ax
+for P in (100, 1000):
+    L.axhline(P, color="0.75", ls="--", lw=1)
+for P0 in (60, 90, 110, 300):
+    d = read(DATA / f"allee_P{P0}.csv")
+    L.plot(d["t"], d["P"], color=FISH, lw=1.8)
+L.text(30, 105, "$A$", fontsize=8, va="bottom")
+L.set(xlim=(0, 40), ylim=(0, 1080), xticks=range(0, 41, 10), yticks=[0, 100, 500, 1000], xlabel="$t$", ylabel="$P$")
+r = read(DATA / "allee_rates.csv")
+keep = r["P"] <= 1060
+R.axhline(0, color="0.6", lw=1)
+R.plot(r["P"][keep], r["logistic"][keep], color=FISH, alpha=0.5, ls="--", lw=1.6)
+R.plot(r["P"][keep], r["allee"][keep], color=FISH, lw=2)
+R.plot([0, 1000], [0, 0], "o", color=FISH, ms=5)
+R.plot([100], [0], "o", mfc="white", mec=FISH, mew=1.3, ms=5)
+R.annotate("", xy=(20, -14), xytext=(85, -14), arrowprops=dict(arrowstyle="->", color=FISH, lw=1.4))
+R.annotate("", xy=(960, -14), xytext=(120, -14), arrowprops=dict(arrowstyle="->", color=FISH, lw=1.4))
+R.text(500, 126, "logistic", color=FISH, alpha=0.7, fontsize=8, ha="center", va="bottom")
+R.text(690, 72, "with a threshold", color=FISH, fontsize=8, ha="center", va="bottom")
+R.set(xlim=(0, 1100), ylim=(-40, 140), xticks=[0, 100, 500, 1000], yticks=[0, 50, 100], xlabel="$P$", ylabel="$P'$")
+for x in ax:
+    left(x)
+show(fig)

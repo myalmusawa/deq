@@ -36,10 +36,30 @@ for load, name in ((0, "none"), (350, "right"), (525, "large")):
     np.savetxt(DATA / f"drug_{name}.csv", np.c_[th, C], delimiter=",", header="t,C", comments="",
                fmt="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, [
-        "drug_large.csv", "drug_none.csv", "drug_right.csv",
-        "maint_A.csv", "maint_B.csv"])
+from deqplot import *
+fig, ax = figure("4.1.3", 1, 2, size=(9.4, 3.8))
+L, R = ax
+L.axhline(10, color="0.7", ls="--", lw=1)
+for name, colour, ls, alpha in (("none", TEAL, "-", 1), ("right", ORANGE, "-", 1), ("large", TEAL, "--", 0.55)):
+    d = read(DATA / f"drug_{name}.csv")
+    L.plot(d["t"], d["C"], color=colour, ls=ls, alpha=alpha, lw=2)
+L.text(9, 5.4, "infusion, no loading dose", color=TEAL, fontsize=8, va="top")
+L.text(36, 10.15, "dose 350 mg", color=ORANGE, fontsize=8, ha="center", va="bottom")
+L.text(2.5, 14.2, "dose 525 mg", color=TEAL, alpha=0.7, fontsize=8, va="bottom")
+L.plot([24], [8.75], "o", color=TEAL, ms=3.5)
+L.text(24.3, 8.6, "$8.75$", color=TEAL, fontsize=8, va="top")
+L.set(xlim=(0, 48), ylim=(0, 16), xticks=range(0, 49, 8), yticks=[0, 5, 10, 15], xlabel="$t$", ylabel="$C$")
+R.axhline(39, color="0.7", ls="--", lw=1)
+a, b = read(DATA / "maint_A.csv"), read(DATA / "maint_B.csv")
+R.plot(a["t"], a["c"], color=TANK, alpha=0.55, lw=1.8)
+R.plot(b["t"], b["c"], color=TANK, lw=2)
+for x0, y0 in ((160, 32), (575.9, 39), (737.8, 39)):
+    R.plot([x0, x0], [0, y0], color="0.6", ls=":", lw=1)
+R.text(150, 33.2, "(b)", color=TANK, ha="right", va="bottom")
+R.text(300, 29, "(a)", color=TANK, alpha=0.7, va="top")
+R.set(xlim=(0, 900), ylim=(0, 43), xticks=[0, 160, 576, 738], yticks=[0, 20, 32, 39], xlabel="$t$", ylabel="$c$")
+for x in ax:
+    left(x)
+show(fig)

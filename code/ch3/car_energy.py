@@ -24,8 +24,18 @@ E = 2.5 * x**2 + 0.5 * v**2
 print("undamped: largest speed", round(np.sqrt(0.05), 4), "m/s at x = 0")
 print("damped: energy at t = 0, 1, 2:", [round(float(E[i]), 5) for i in (0, 200, 400)])
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["car_ellipses.csv", "car_spiral.csv"])
+from deqplot import *
+fig, ax = figure("3.3.1", size=(5.8, 4.2))
+e = read(DATA / "car_ellipses.csv")
+for E in ("0.005", "0.0125", "0.04"):
+    ax.plot(e["x" + E], e["v" + E], color=CAR, lw=1.6, alpha=0.45)
+ax.plot(e["x0.025"], e["v0.025"], color=CAR, lw=2.2)
+s = read(DATA / "car_spiral.csv")
+ax.plot(s["x"], s["v"], color=ORANGE, lw=1.6)
+ax.plot([0.1], [0], "o", color=INK, ms=4)
+ax.annotate("", xy=(0.06, -0.177), xytext=(0.0707, -0.158), arrowprops=dict(arrowstyle="->", color=CAR, lw=1.6))
+ax.set(xlim=(-0.15, 0.15), ylim=(-0.32, 0.32), xticks=[-0.1, 0.1], yticks=[-0.2, 0.2])
+middle(ax)
+show(fig)

@@ -21,10 +21,48 @@ np.savetxt(DATA / "jazan_malthus.csv", np.c_[t, p0 * np.exp(r * (t - y0)) / 1e6]
            delimiter=",", header="year,P", comments="", fmt="%.6f")
 print(f"forecast 2022 = {p0 * np.exp(r * (y2 - y0)) / 1e6:.4f} million")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, [
-        "jazan_census.csv", "jazan_malthus.csv",
-        "jazan_nationality.csv", "jazan_revised.csv"])
+from deqplot import *
+census, malthus = read(DATA / "jazan_census.csv"), read(DATA / "jazan_malthus.csv")
+# Figure 1.5.1: Malthus fitted to the 2004 and 2010 censuses, against the 2022 census
+fig, ax = figure("1.5.1", size=(6.4, 4))
+before = malthus["year"] <= 2010
+ax.plot(malthus["year"][before], malthus["P"][before], color=EPID, lw=2)
+ax.plot(malthus["year"][~before], malthus["P"][~before], color=EPID, lw=2, ls="--")
+ax.plot(census["year"], census["P"], "o", color=TEAL, ms=6)
+p22 = malthus["P"][np.argmin(abs(malthus["year"] - 2022))]
+ax.plot([2022], [p22], "o", color=EPID, ms=5)
+ax.annotate("", xy=(2022.6, 1.405), xytext=(2022.6, p22), arrowprops=dict(arrowstyle="<->", color="0.45"))
+ax.text(2022.8, 1.62, f"{p22 / census['P'][-1] - 1:.0%}", va="center")
+ax.text(2021.6, 1.86, f"{p22:.2f}", color=EPID, ha="right", va="center")
+ax.text(2022, 1.38, f"{census['P'][-1]:.2f}", color=TEAL, ha="center", va="top")
+ax.set(xlim=(2002, 2025), ylim=(1.0, 2.0), xticks=[2004, 2010, 2016, 2022],
+       yticks=np.arange(1.0, 2.01, 0.2), xlabel="year", ylabel="population (millions)")
+left(ax)
+show(fig)
+
+# Figure 1.5.2: the revised estimates against the censuses
+fig, ax = figure("1.5.2", size=(6.4, 4))
+rev = read(DATA / "jazan_revised.csv")
+ax.plot(rev["year"], rev["P"], "-o", color="0.5", mfc="white", ms=4, lw=1.4)
+ax.plot(census["year"], census["P"], "o", color=TEAL, ms=6)
+ax.annotate("", xy=(2010, rev["P"][0] + 0.007), xytext=(2010, census["P"][1] - 0.009),
+            arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=1.5))
+ax.set(xlim=(2002, 2024), ylim=(1.0, 1.5), xticks=[2004, 2010, 2016, 2022],
+       yticks=np.arange(1.0, 1.51, 0.1), xlabel="year", ylabel="population (millions)")
+left(ax)
+show(fig)
+
+# Figure 1.5.3: Saudis and non-Saudis
+fig, ax = figure("1.5.3", size=(6.4, 4))
+nat = read(DATA / "jazan_nationality.csv")
+ax.axvline(2016, color="0.75", ls="--", lw=0.8)
+ax.plot(nat["year"], nat["S"], "-o", color=TEAL, ms=3.5, lw=1.6)
+ax.plot(nat["year"], nat["N"], "-s", color=ORANGE, ms=3.5, lw=1.6)
+ax.text(2015.6, 880, "Saudis", color=TEAL, ha="right", va="bottom")
+ax.text(2019.5, 345, "non-Saudis", color=ORANGE, ha="center", va="top")
+ax.set(xlim=(2009.5, 2022.5), ylim=(200, 1100), xticks=[2010, 2013, 2016, 2019, 2022],
+       yticks=range(200, 1001, 200), xlabel="year", ylabel="population (thousands)")
+left(ax)
+show(fig)

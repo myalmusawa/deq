@@ -1,4 +1,4 @@
-# Table 1.1.1 and Figure 1.1.1 -- REAL readings of a cooling cup of coffee.
+# Table 1.1.1 and Figure 1.1.2 -- REAL readings of a cooling cup of coffee.
 # Source: "Project 1: Measuring Temperature & Newton's Law of Cooling -- Coffee Experiment Data",
 # course data sheet, https://ndsu.edu/pubweb/~susancoo/pastcourses_unl_materials/project1_coffee_data.pdf
 # The readings below are copied exactly as published (whole degrees Fahrenheit, room 71 F), so the book
@@ -42,8 +42,15 @@ meta = {"coffeeTa": f"{Ta:g}", "coffeeN": f"{len(t)}", "coffeeTend": f"{t[-1]:g}
 (DATA / "coffee_meta.tex").write_text("".join(rf"\def\{a}{{{b}}}" + "\n" for a, b in meta.items()))
 print(np.c_[t, T]); print(meta)
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["coffee_readings.csv"])
+from deqplot import *
+fig, ax = figure("1.1.2", size=(6.4, 4))
+ax.axhline(Ta, ls="--", color=ORANGE, lw=1.5)
+ax.text(50, Ta + 0.8, f"room temperature $T_a={Ta:g}$", color=ORANGE, ha="right", va="bottom")
+ax.plot(t, T, color=COFFEE, lw=0.8, alpha=0.45)
+ax.plot(t, T, "o", color=COFFEE, ms=4.5)
+ax.set(xlim=(0, 50.5), ylim=(15, 95), xticks=range(0, 51, 5), yticks=range(20, 91, 10),
+       xlabel="time $t$ (min)", ylabel="temperature $T$ (°C)")
+left(ax, grid=True)
+show(fig)

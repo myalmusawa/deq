@@ -15,8 +15,18 @@ np.savetxt(DATA / "hyperbola.csv", np.c_[x, upper, lower], delimiter=",",
            header="x,upper,lower", comments="", fmt="%.5f")
 print(len(x), "points")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["hyperbola.csv"])
+from deqplot import *
+fig, ax = figure("1.2.3", 1, 2, size=(8.6, 3.8))
+for branch in (upper, lower):
+    ax[0].plot(x, branch, color=TEAL, lw=1.6)
+    ax[1].plot(x, branch, color="0.75", lw=0.8)
+ax[0].set_title("(a) the relation $x^2-y^2=1$", fontsize=10, y=-0.2)
+ax[1].plot(right, np.sqrt(right**2 - 1), color=ORANGE, lw=2.6)
+ax[1].plot([1], [0], "o", mfc="white", mec=ORANGE, mew=1.5, ms=6)
+ax[1].set_title("(b) the solution $y=\\sqrt{x^2-1}$ on $(1,\\infty)$", fontsize=10, y=-0.2)
+for a in ax:
+    a.set(xlim=(-3.3, 3.4), ylim=(-3.2, 3.3), xticks=[-1, 1], yticks=[-2, 2])
+    middle(a)
+show(fig)

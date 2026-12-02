@@ -21,8 +21,13 @@ for k, f in panels.items():
     np.savetxt(DATA / f"match_{k}.csv", np.c_[(xx - du / 2).ravel(), (yy - dv / 2).ravel(),
                du.ravel(), dv.ravel()], delimiter=",", header="x,y,u,v", comments="", fmt="%.5f")
 
-# Preview: run this file yourself to see the data it wrote (the book draws
-# the final figure with TikZ). The book's build skips it; see code/deqplot.py.
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from deqplot import preview
-preview(DATA, ["match_1.csv", "match_2.csv", "match_3.csv", "match_4.csv"])
+from deqplot import *
+fig, ax = figure("2.1.7", 2, 2, size=(6.4, 6.4))
+for k, a in zip(panels, ax.flat):
+    field(a, DATA / f"match_{k}.csv", color=INK, lw=1)
+    a.set(xlim=(-2, 2), ylim=(-2, 2), xticks=[-1, 1], yticks=[-1, 1], aspect="equal")
+    a.set_title(f"({k})", fontsize=10, fontweight="bold")
+    middle(a)
+show(fig)
