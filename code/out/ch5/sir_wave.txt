@@ -1,0 +1,5 @@
+beta = 5.0e-05 per person per day, gamma/beta = N/R0 = 4000
+peak on day 24.4: I = 2339, S = 4000, R = 3661
+after 120 days: S = 1072, I = 0.0, R = 8928
+final size: 0.893 of the town, about 8928 people; never infected 1072
+S + I + R stays 10000: largest deviation 7.3e-12

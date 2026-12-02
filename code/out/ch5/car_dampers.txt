@@ -1,0 +1,5 @@
+c = 0: x changes sign 6 times in 8 s; |x| < 5 mm for good never in 8 s
+c = 2: x changes sign 5 times in 8 s; |x| < 5 mm for good after t = 2.35 s
+c = 6: x changes sign 0 times in 8 s; |x| < 5 mm for good after t = 3.22 s
+without damper the period is 2 pi / sqrt(5) = 2.810 s
+with c = 2 the zeros of x come every pi/2 = 1.571 s

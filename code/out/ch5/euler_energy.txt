@@ -1,0 +1,9 @@
+h = 0.01 for all three:   E(20)/E(0)   error in x(20)
+  Euler         2.717602569      +4.9e-02
+  improved      1.000125008      -2.5e-04
+  RK4           0.999999997      +6.1e-09
+theorem 5.4.1: (1 + 5 h^2)^2000 = 2.717602569
+8000 values of f each:   h    E(20)/E(0)   error in x(20)
+  Euler     0.0025     1.284020   +9.9e-03
+  improved  0.0050     1.000016   -6.2e-05
+  RK4       0.0100     1.000000   +6.1e-09

@@ -1,0 +1,7 @@
+The solver successfully reached the end of the integration interval.
+801 values asked for; f computed 836 times
+largest error in x on [0, 8]: 2.0e-10
+x = 0 at t = [1.01722 2.58802 4.15881 5.72961 7.30041]
+formula:       [1.01722 2.58802 4.15881 5.72961 7.30041]
+defaults: 21 steps from 0.002 to 0.587 s; f computed 128 times
+largest error in x: 2.3e-05

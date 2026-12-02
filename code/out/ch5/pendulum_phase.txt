@@ -1,0 +1,9 @@
+saddles at theta = -pi and pi; separatrix energy g/L = 9.81
+least speed at the bottom to go over the top: 2 sqrt(g/L) = 6.26 rad/s
+small swings: period 2 pi / sqrt(g/L) = 2.006 s
+w0 = 2.0 rad/s: swings to  37.2 degrees, period 2.060 s
+w0 = 4.0 rad/s: swings to  79.4 degrees, period 2.277 s
+w0 = 5.5 rad/s: swings to 122.8 degrees, period 2.804 s
+w0 = 6.2 rad/s: swings to 163.6 degrees, period 4.272 s
+w0 = 7.0 rad/s at the bottom: goes over the top at 3.12 rad/s, one turn in 1.291 s
+w0 = 8.5 rad/s at the bottom: goes over the top at 5.75 rad/s, one turn in 0.891 s

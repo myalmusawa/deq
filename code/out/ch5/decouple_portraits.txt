@@ -1,0 +1,2 @@
+two rooms from (1, 0): largest difference from the formulas 4.4e-12
+room 2 is highest at t = ln(3)/2 = 0.549 h: y = 0.192

@@ -1,0 +1,4 @@
+SIR : peak on day  24.4 with 2339 ill; 8928 infected in all
+SEIR: peak on day  60.3 with 1151 ill; 8928 infected in all
+SIR : early growth rate 0.300 per day, doubling every 2.3 days
+SEIR: early growth rate 0.116 per day, doubling every 6.0 days

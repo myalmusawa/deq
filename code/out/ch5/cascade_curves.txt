@@ -1,0 +1,6 @@
+tau2 = 200: largest difference formula - solve_ivp 1.2e-09
+tau2 = 100: largest difference formula - solve_ivp 1.3e-09
+at t = 200 min: c1 = 41.26, c2 = 40.53 (tau2 = 200), 40.80 (tau2 = 100)
+tablet: largest difference formula - solve_ivp 4.2e-09 mg
+peak at t = ln(ka/k)/(ka - k) = 2.68 h: 396 mg in the body, 11.3 mg/L in the blood
+left in the gut then: 34 mg; in the body after 24 h: 68 mg

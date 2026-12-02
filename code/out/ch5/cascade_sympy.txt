@@ -1,0 +1,6 @@
+c1 = 42 - 2*exp(-t/tau1)
+c2 - 42 = -2*tau1*exp(-t/tau1)/(tau1 - tau2) + 2*tau2*exp(-t/tau2)/(tau1 - tau2)
+tau1 = 200, tau2 = 100:  c2 = 42 + 2*exp(-t/100) - 4*exp(-t/200)
+tau2 = tau1 in the formula: nan
+limit as tau2 -> 200:  c2 = -t*exp(-t/200)/100 + 42 - 2*exp(-t/200)
+solved with tau1 = tau2 = 200:  c2 = -t*exp(-t/200)/100 + 42 - 2*exp(-t/200)

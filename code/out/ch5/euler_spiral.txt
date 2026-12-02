@@ -1,0 +1,3 @@
+Example 5.4.1: Euler [ 0.1  -0.05] [ 0.095 -0.09 ]  exact at t = 0.2: [ 0.09135 -0.07971]  errors: [ 0.0036 -0.0103]
+energy factor per step 1 + 5h^2 = 1.0125; after 112 steps (t = 5.6 s) E/E(0) = 4.02
+largest |x| in the last period: 0.200 m (exact: 0.1)

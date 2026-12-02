@@ -1,0 +1,2 @@
+H at the start -8.046088; largest change on the orbit 5.3e-15
+after t = 9.16 the point is at (800.1, 300.0)

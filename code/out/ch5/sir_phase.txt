@@ -1,0 +1,7 @@
+start (9990, 10): peak I = 2339; never infected S_inf = 1072
+start (8000, 2000): peak I = 3227; never infected S_inf = 803
+start (6000, 4000): peak I = 4378; never infected S_inf = 568
+start (9000, 10): peak I = 1766; never infected S_inf = 1314
+start (7000, 10): peak I = 772; never infected S_inf = 2001
+start (3500, 3000): peak I = 3000; never infected S_inf = 853
+start (3000, 1000): peak I = 1000; never infected S_inf = 1679

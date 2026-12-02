@@ -1,0 +1,4 @@
+1: t = 0.54 years, prey 999 t, predators 292 t
+2: t = 2.71 years, prey 1872 t, predators 501 t
+3: t = 4.45 years, prey 999 t, predators 790 t
+4: t = 6.81 years, prey 453 t, predators 500 t

@@ -1,0 +1,10 @@
+c = 1: settled after 5.98 s
+c = 2: settled after 2.35 s
+c = 3: settled after 2.17 s
+c = 4: settled after 1.78 s
+c = 5: settled after 2.52 s
+c = 6: settled after 3.22 s
+c = 8: settled after 4.53 s
+fastest: c = 3.10, settled after 1.28 s
+largest drop: from 2.01 s at c = 3.08 to 1.28 s at c = 3.10
+c = 2 sqrt(5) = 4.47: settled after 2.12 s
