@@ -1,0 +1,16 @@
+k = 0.0697 per minute; poured 19.0 minutes before the 1st reading
+tau when each reading is off by half a degree (rows T1, columns T2):
+  T1 = 40.5:  18.8   21.3   24.4
+  T1 = 41.0:  17.0   19.0   21.6
+  T1 = 41.5:  15.4   17.2   19.3
+errors up to 0.5 C: 90% of the answers lie between 16.4 and 22.4
+real coffee (Section 1.1):  true time -> estimated time
+    3 ->   4.4   (readings 77.2, 68.9)
+    8 ->   9.9   (readings 68.9, 62.2)
+   13 ->  17.3   (readings 62.2, 57.2)
+   18 ->  22.2   (readings 57.2, 52.8)
+   23 ->  26.9   (readings 52.8, 48.9)
+   28 ->  50.6   (readings 48.9, 46.7)
+   33 ->  39.5   (readings 46.7, 43.9)
+   38 ->  50.7   (readings 43.9, 41.7)
+   43 ->  65.4   (readings 41.7, 40.0)

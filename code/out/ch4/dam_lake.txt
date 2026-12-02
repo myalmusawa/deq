@@ -1,0 +1,7 @@
+1954 (130.52): lowest c/c0 0.04, safe: day 73
+1959 ( 73.39): lowest c/c0 0.32, safe: not this year
+1960 ( 59.27): lowest c/c0 0.35, safe: not this year
+1961 (136.72): lowest c/c0 0.05, safe: day 69
+1962 ( 54.29): lowest c/c0 0.39, safe: not this year
+mean year (74.8 in Jun-Dec): safe on day 84
+mean year scaled: safe by 31 Dec only if June-December bring 58 million m^3 or more

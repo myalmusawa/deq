@@ -1,0 +1,2 @@
+right: Q(160) = 32000.0 kg,  solves its equation: True,  in - out - left =     0.0 kg
+wrong: Q(160) = 19200.0 kg,  solves its equation: True,  in - out - left = 12800.0 kg

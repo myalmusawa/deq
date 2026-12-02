@@ -1,0 +1,6 @@
+Ta = 20: mean |error| Newton 2.30, Bernoulli 0.32 (rms 2.86, 0.44); two readings at 30, 60, 100 min give [42.4, 92.2, 177.3]
+Ta = 22: mean |error| Newton 1.91, Bernoulli 0.39 (rms 2.40, 0.51); two readings at 30, 60, 100 min give [41.6, 88.9, 165.2]
+Ta = 24: mean |error| Newton 1.45, Bernoulli 0.54 (rms 1.92, 0.66); two readings at 30, 60, 100 min give [40.8, 85.3, 151.6]
+Ta = 22: Newton k = 0.0154;  Bernoulli a = 0.00696, b = 0.000316
+one reading + calibrated Bernoulli law: [(10, 12.3), (30, 32.0), (60, 59.7), (100, 99.3), (150, 152.3)]
+local k from 0.0325 near 84.9 C to 0.0081 near 26.1 C

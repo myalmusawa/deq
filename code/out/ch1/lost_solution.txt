@@ -1,0 +1,2 @@
+dsolve : Eq(y(x), 1/(C1 + x))
+y = 0  : (True, 0)

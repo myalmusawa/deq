@@ -1,0 +1,10 @@
+# Libraries used by the code of the book (code/ch*/*.py), with the versions
+# that produced the printed outputs. Install them with:
+#     pip install -r requirements.txt
+# Newer versions should run the code; SymPy may print some results in another
+# (equivalent) form. Python 3.10 or newer.
+numpy==2.5.3
+scipy==1.18.1
+sympy==1.14.0
+matplotlib==3.11.2
+pandas==3.0.5

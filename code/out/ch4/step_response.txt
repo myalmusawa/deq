@@ -1,0 +1,14 @@
+fraction p of the gap closed after t_p = tau ln(1/(1 - p)):
+  p =  50.0%   t_p / tau = 0.693   t_p =  138.6 min
+  p =  63.2%   t_p / tau = 1.000   t_p =  200.0 min
+  p =  90.0%   t_p / tau = 2.303   t_p =  460.5 min
+  p =  95.0%   t_p / tau = 2.996   t_p =  599.1 min
+  p =  97.5%   t_p / tau = 3.689   t_p =  737.8 min
+  p =  99.0%   t_p / tau = 4.605   t_p =  921.0 min
+step of 2: within 0.1 after 599.1 min
+step of 4: within 0.1 after 737.8 min
+c(tau) = 41.264,  c(3 tau) = 41.900
+4-hour pulse: peak 41.398; back within 0.1 of 40 at t = 767.5
+pulse of  30 min raises the tank by 0.279 (2 d/tau = 0.30)
+pulse of  60 min raises the tank by 0.518 (2 d/tau = 0.60)
+pulse of 240 min raises the tank by 1.398 (2 d/tau = 2.40)

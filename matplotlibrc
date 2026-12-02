@@ -1,0 +1,12 @@
+# Matplotlib style for the book's figures (read automatically when scripts run from the book's root folder).
+font.family      : serif
+font.serif       : STIXGeneral, DejaVu Serif
+mathtext.fontset : stix
+font.size        : 9
+axes.linewidth   : 0.6
+axes.spines.top  : False
+axes.spines.right: False
+xtick.direction  : out
+ytick.direction  : out
+savefig.dpi      : 300
+pdf.fonttype     : 42

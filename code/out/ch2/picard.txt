@@ -1,0 +1,7 @@
+n = 1: degree   3   error at 1: 1.7e-02   error at 1.5: 3.9e-01
+n = 2: degree   7   error at 1: 1.0e-03   error at 1.5: 1.2e-01
+n = 3: degree  15   error at 1: 4.7e-05   error at 1.5: 3.1e-02
+        phi_3 = x**15/59535 + 2*x**11/2079 + x**7/63 + x**3/3
+n = 4: degree  31   error at 1: 1.7e-06   error at 1.5: 6.3e-03
+n = 5: degree  63   error at 1: 5.0e-08   error at 1.5: 1.1e-03
+n = 6: degree 127   error at 1: 1.2e-09   error at 1.5: 1.6e-04

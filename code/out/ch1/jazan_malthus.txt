@@ -1,0 +1,6 @@
+r = 0.02440 per year, doubling time 28.4 years
+2022: forecast 1,842,597, census 1,404,997, error +31.1%
+2010-2022 from the censuses: r = 0.00181
+revised 2010-2022: total 0.0233, Saudis 0.0240, non-Saudis +0.0215
+revised 2010-2016: total 0.0361, Saudis 0.0250, non-Saudis +0.0603
+revised 2016-2022: total 0.0104, Saudis 0.0231, non-Saudis -0.0174

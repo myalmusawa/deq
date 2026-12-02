@@ -1,0 +1,2 @@
+free: Ta = 34.63, k = 0.0444;  fixed: k = 0.0278;  log-linear with Ta = 21.7: k = 0.0260, T0 = 81.2
+at 48 min: free 40.5, fixed 37.8, reading 40.0

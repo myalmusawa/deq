@@ -1,0 +1,4 @@
+eta = 0.20: equilibria 0.276, 0.724
+eta = 0.24: equilibria 0.400, 0.600
+eta = 0.25: equilibria 0.500
+eta = 0.26: equilibria none

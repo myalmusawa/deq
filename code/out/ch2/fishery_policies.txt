@@ -1,0 +1,16 @@
+true r = 0.3  (true MSY = 75)
+   quota 125 : collapse
+   quota 100 : collapse
+   effort 0.25: P* =   167, catch  41.7
+true r = 0.4  (true MSY = 100)
+   quota 125 : collapse
+   quota 100 : P* =   500, catch 100.0  (on the edge)
+   effort 0.25: P* =   375, catch  93.8
+true r = 0.5  (true MSY = 125)
+   quota 125 : P* =   500, catch 125.0  (on the edge)
+   quota 100 : P* =   724, catch 100.0
+   effort 0.25: P* =   500, catch 125.0
+true r = 0.6  (true MSY = 150)
+   quota 125 : P* =   704, catch 125.0
+   quota 100 : P* =   789, catch 100.0
+   effort 0.25: P* =   583, catch 145.8

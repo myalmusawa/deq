@@ -1,0 +1,6 @@
+Tree ring      found  1062 +-  98   known  1372 +-  50   off by -2.8 sigma
+Ptolemy        found  2265 +- 391   known  2149 +- 150   off by +0.3 sigma
+Tayinat        found  2547 +- 162   known  2624 +-  50   off by -0.5 sigma
+Redwood        found  3010 +- 162   known  2928 +-  52   off by +0.5 sigma
+Sesostris      found  3714 +- 311   known  3792 +-  50   off by -0.2 sigma
+Zoser+Sneferu  found  4738 +- 234   known  4600 +-  75   off by +0.6 sigma

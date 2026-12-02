@@ -1,0 +1,4 @@
+The solver successfully reached the end of the integration interval.
+T(7) = 58.08587, error -7.7e-06
+12 steps, f computed 74 times
+step lengths: [0.04 0.43 2.79 2.75 2.8  2.85 2.91 2.98 3.07 3.17 3.29 2.91]

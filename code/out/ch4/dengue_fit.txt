@@ -1,0 +1,8 @@
+total of the months: 6003
+Jan-Sep: rate -0.374 per month, half-life 1.85 months, rms of ln-residuals 0.23
+  residuals (ln): [-0.1  -0.18 -0.02  0.    0.35  0.45 -0.22 -0.2  -0.09  0.53  1.27  1.28]
+  factor exp(res): [0.9  0.84 0.98 1.   1.42 1.57 0.81 0.82 0.91 1.7  3.55 3.59]
+months 1-6: rate -0.250, half-life 2.77, rms 0.09
+months 7-9: rate -0.313, half-life 2.21, rms 0.02
+June to July: x0.354
+annual 2020-2022: r = 0.214; predicted 2023 4752 (reported 15010), 2024 5888 (reported 6003)

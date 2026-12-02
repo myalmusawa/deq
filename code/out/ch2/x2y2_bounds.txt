@@ -1,0 +1,4 @@
+y(1)                    = 0.3502
+no blow-up before a     = 1.2533
+blow-up (y = 1e6) near  = 2.0031
+blow-up before 1 + pi/2 = 2.5708

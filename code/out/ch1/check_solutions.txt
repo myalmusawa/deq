@@ -1,0 +1,4 @@
+coffee    : (True, 0)
+car right : (True, 0)
+car wrong : (False, 3*cos(t))
+system    : (True, [0, 0])

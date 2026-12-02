@@ -1,0 +1,18 @@
+# Monthly flows of Wadi Jizan at Malaki (site of the later Wadi Jazan dam), million m^3. Source data, not generated.
+# K. K. M. Al-Thubaity, Impact of the Malaki Dam on the Agricultural System in the Wadi Jizan Area, Saudi Arabia,
+# thesis, Michigan State University, 1978, Table 11, p. 108, citing Sir William Halcrow, "Irrigation Development in
+# the Wadi Jizan, Saudi Arabia", Annex 4, London, 1972, p. 88. Checked against a scan of the thesis, November 2026.
+# Empty cell: no value in the table ("-"). flag = 1: the table puts at least one value of that row in brackets,
+# "uncertain or incomplete, but may be taken as approximations": 1953 July (60.00), 1958 January (29.97),
+# 1962 April (7.00), 1963 December (0.70). year_total: the table's own yearly total (complete years only).
+# Same page 109: average flow 90 million m^3 a year, maximum 137, minimum 23.
+year,jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec,year_total,flag
+1953,,,,,,,60.00,34.27,6.28,0.61,0.95,1.43,,1
+1954,0.12,0.06,0.76,0.01,3.89,1.21,17.93,89.26,13.64,1.85,0.86,0.93,130.52,0
+1955,1.49,0.93,0.23,,,,,,,,,,,0
+1958,29.97,0.84,0.23,,,,,,,,,0.86,,1
+1959,12.80,0.25,0.00,0.00,14.75,0.00,41.37,3.70,0.04,0.00,0.27,0.21,73.39,0
+1960,0.00,0.54,0.95,0.34,12.98,0.62,18.71,14.43,4.83,3.04,1.05,1.78,59.27,0
+1961,0.33,0.00,11.95,6.00,0.21,2.76,32.45,72.80,2.93,0.03,2.78,4.48,136.72,0
+1962,0.35,0.00,1.72,7.00,5.05,0.43,1.26,25.99,8.60,0.97,2.49,0.43,54.29,1
+1963,1.07,0.37,,,,,,5.37,3.80,3.87,6.46,0.70,,1

@@ -1,0 +1,24 @@
+SymPy version 1.14.0
+--- circles
+   methods: factorable, Bernoulli, 1st_homogeneous_coeff_best,
+            1st_homogeneous_coeff_subs_indep_div_dep,
+            1st_homogeneous_coeff_subs_dep_div_indep, lie_group
+   dsolve : [Eq(y(x), -sqrt(x*(C1 - x))), Eq(y(x), sqrt(x*(C1 - x)))]
+   checks : [True, True]
+--- erf
+   methods: 1st_exact, 1st_linear, Bernoulli, almost_linear,
+            1st_power_series, lie_group
+   dsolve : Eq(y(x), (C1 + sqrt(pi)*erf(x)/2)*exp(x**2))
+   checks : [True]
+--- example 3.3.1
+   methods: factorable, 1st_exact, 1st_power_series, lie_group
+   dsolve : Eq(x**2 - y(x)**2 + exp(x*y(x)), C1)
+   check failed: NotImplementedError
+--- sin(xy)
+   methods: 1st_power_series, lie_group
+   dsolve failed: NotImplementedError
+--- x^2 + y^2
+   methods: 1st_rational_riccati, 1st_power_series, lie_group
+   dsolve failed: TypeError
+   series : Eq(y(x), x**3/3 + x**7/63 + 2*x**11/2079 + O(x**14))
+   series at x = 1, 1.5, 2: [0.3502, 1.4794, 6.6686]

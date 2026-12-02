@@ -1,0 +1,6 @@
+ellipses                     F = x**2 + x*y + y**2
+example 3.3.1                F = x**2 - y**2 + exp(x*y) - 1
+car without damper (y = v)   F = 5*x**2/2 + y**2/2
+car with damper              F = None
+orthogonal circles           F = None
+... times 1/y^2              F = x**2/y + y - 1

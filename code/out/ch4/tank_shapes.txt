@@ -1,0 +1,4 @@
+cylinder        total  2.000   top half  0.586   top half / total = 0.293
+cone, tip down  total  0.400   top half  0.329   top half / total = 0.823
+water clock     total  1.000   top half  0.500   top half / total = 0.500
+sphere          total  1.508   top half  0.575   top half / total = 0.381

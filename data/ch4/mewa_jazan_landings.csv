@@ -1,0 +1,18 @@
+# Fish landings (metric tonnes) from the traditional fisheries of Jazan region, Red Sea, 2012-2024.
+# Ministry of Environment, Water and Agriculture, Statistical Book 2024, section 2.3 (fish wealth),
+# tables "landings by region in the Red Sea 2012-2024" and "catch by species, Jazan region 2018-2024";
+# data from the General Directorate of Fisheries. 2024 values are preliminary. Source data, not generated.
+year,total,kingfish_darak,emperors_shaour
+2012,7675,,
+2013,8163,,
+2014,7981,,
+2015,7617,,
+2016,7753,,
+2017,7781,,
+2018,7743,1603,1052
+2019,7761,1569,1091
+2020,7511,1597,1030
+2021,7622,1621,1033
+2022,8199,1753,1261
+2023,9530,2038,1465
+2024,10639,2275,1636

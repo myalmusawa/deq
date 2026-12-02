@@ -1,0 +1,15 @@
+y0 = -0.8800000
+   x = 1: formula   -0.36201   numerical   -0.36201
+   x = 2: formula    0.11364   numerical    0.11364
+   x = 3: formula   50.29866   numerical   50.29866
+y0 = -0.8862269
+   x = 1: formula   -0.37894   numerical   -0.37894
+   x = 2: formula   -0.22634   numerical   -0.22634
+   x = 3: formula   -0.15864   numerical   -0.15864
+y0 = -0.8900000
+   x = 1: formula   -0.38919   numerical   -0.38919
+   x = 2: formula   -0.43234   numerical   -0.43234
+   x = 3: formula  -30.73218   numerical  -30.73218
+bisection, y(4) = 0     -0.886226912
+formula, -c erf(4)      -0.886226912
+separating value, -c    -0.886226925

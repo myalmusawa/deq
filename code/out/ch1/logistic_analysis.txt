@@ -1,0 +1,6 @@
+max growth at P = K/2    value = K*r/4
+equilibrium: -sqrt(K)*sqrt(K*r - 4*h)/(2*sqrt(r)) + K/2
+equilibrium: sqrt(K)*sqrt(K*r - 4*h)/(2*sqrt(r)) + K/2
+h = 100: [276.39, 723.61]
+h = 125: [500.00]
+h = 150: [500.0 + 223.61*I, 500.0 - 223.61*I]

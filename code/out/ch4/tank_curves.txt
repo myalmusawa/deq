@@ -1,0 +1,6 @@
+cyl     top half empties in 0.293 of the total time
+cone    top half empties in 0.823 of the total time
+clock   top half empties in 0.500 of the total time
+sphere  top half empties in 0.381 of the total time
+roof tank: volume 1696 L, k = 7.382e-04 m^0.5/s, empty in 55.3 min, top half 16.2 min, bottom half 39.1 min
+flow at the start 61 L/min, mean 31 L/min

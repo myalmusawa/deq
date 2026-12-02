@@ -1,0 +1,2 @@
+max growth 125.0 at P = 500.0
+equilibria for h = 100: [276.4, 723.6]

@@ -1,0 +1,1 @@
+the solution through (0,0) lives on |x| < 1.2599

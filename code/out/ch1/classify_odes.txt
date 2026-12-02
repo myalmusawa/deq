@@ -1,0 +1,3 @@
+coffee (Newton)      order 1   linear: True
+coffee + radiation   order 1   linear: False
+car suspension       order 2   linear: True

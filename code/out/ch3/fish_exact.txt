@@ -1,0 +1,6 @@
+a = 276.393, b = 723.607, lam = 0.223607, b/a = 2.618034
+from 250: the stock is gone after 8.61 years
+from 270: the stock is gone after 14.76 years
+from 275: the stock is gone after 21.52 years
+from 280: it reaches 700 after 34.43 years
+P(8) from 250: formula 52.720745, numerical 52.720745

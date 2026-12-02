@@ -1,0 +1,1 @@
+separating solution at x = 3: -0.15864

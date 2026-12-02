@@ -1,0 +1,4 @@
+cup: factor 0.9988, amplitude 5.893, lag 11.1 minutes
+tank: factor 0.6071, amplitude 3.582, lag 210.5 minutes
+cup at 10:30: formula 38.228, numerical 38.228;  balcony then 34.86
+cup within 0.5 C of the balcony from 47 minutes after pouring on

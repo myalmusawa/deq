@@ -1,0 +1,21 @@
+# Wadi Jazan dam (also called Malaki dam): published figures used in Section 4.6. Source data, not generated.
+# saudipedia = Saudi Encyclopedia (Saudipedia), article "سد وادي جازان" (dated 10/08/2021), read 25/11/2026.
+# saudipedia_q = Saudipedia, "متى افتتح سد وادي جازان؟": capacity about 51 million m^3, holds about 38.8 because of silt.
+# thubaity1978 = K. K. M. Al-Thubaity, Impact of the Malaki Dam on the Agricultural System in the Wadi Jizan Area,
+#   Saudi Arabia, thesis, Michigan State University, 1978 (abstract and text as indexed by the MSU repository).
+# aramco1974 = "A Dam in Saudi", Aramco World 25(2), March/April 1974, pp. 4-9.
+# The monthly flows of the thesis (its Table 11) are in data/ch4/wadi_jizan_flows_1953_1963.csv.
+quantity,value,unit,source
+opened,1971,year,saudipedia
+height,43,m,saudipedia
+crest length,316,m,saudipedia
+storage capacity,54,million m^3,saudipedia
+largest storage of the lake,51,million m^3,saudipedia
+water the lake holds today (silt),38.8,million m^3,saudipedia_q
+wadis feeding the lake,5,count,saudipedia
+water treatment plant on the dam,20000,m^3/day,saudipedia
+mean yearly runoff of Wadi Jizan,90,million m^3,thubaity1978 p. 109
+largest yearly runoff,137,million m^3,thubaity1978 p. 109
+smallest yearly runoff,23,million m^3,thubaity1978 p. 109
+yearly runoff exceeded in 60% of years,75,million m^3,thubaity1978 p. 109
+capacity of the new reservoir,2507000000,ft^3,aramco1974

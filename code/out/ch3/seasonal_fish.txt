@@ -1,0 +1,3 @@
+K swings between 1250 and 833
+P swings between 984 and 1016, 2.8 months behind
+P(5) from 300: formula 849.6072, numerical 849.6072

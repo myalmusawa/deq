@@ -1,0 +1,2 @@
+undamped: largest speed 0.2236 m/s at x = 0
+damped: energy at t = 0, 1, 2: [0.025, 0.0035, 0.00082]
