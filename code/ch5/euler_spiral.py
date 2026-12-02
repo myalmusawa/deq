@@ -1,7 +1,7 @@
 # Figure 5.4.1 -- Euler's method on the car without a damper, x' = v, v' = -5x,
 # x(0) = 0.1, v(0) = 0 (illustrative values of Example 1.3.3), with h = 0.05 for
 # 112 steps (two periods): the computed states spiral out of the exact ellipse.
-# Also the two hand steps of Example 5.4.1 (worn damper, h = 0.1).
+# Also the two hand steps of Example 5.4.2 (worn damper, h = 0.1).
 import numpy as np
 from pathlib import Path
 
@@ -16,12 +16,12 @@ def euler(f, u0, h, n):
     return np.array(u)
 
 
-# Example 5.4.1: the worn damper, two steps of h = 0.1
+# Example 5.4.2: the worn damper, two steps of h = 0.1
 worn = lambda u: np.array([u[1], -5 * u[0] - 2 * u[1]])
 u = euler(worn, [0.1, 0], 0.1, 2)
 t = 0.2
 ex = np.exp(-t) * np.array([0.1 * np.cos(2 * t) + 0.05 * np.sin(2 * t), -0.25 * np.sin(2 * t)])
-print("Example 5.4.1: Euler", np.round(u[1], 4), np.round(u[2], 4),
+print("Example 5.4.2: Euler", np.round(u[1], 4), np.round(u[2], 4),
       " exact at t = 0.2:", np.round(ex, 5), " errors:", np.round(u[2] - ex, 4))
 
 # The car without a damper

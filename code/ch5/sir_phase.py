@@ -1,5 +1,5 @@
-# Figure 5.2.3 and Example 5.2.4 -- trajectories of the SIR model in the (S, I)
-# plane. Along each one I + S - (N/R0) ln S stays constant (Example 5.2.4), so
+# Figure 5.2.3 and Example 5.2.5 -- trajectories of the SIR model in the (S, I)
+# plane. Along each one I + S - (N/R0) ln S stays constant (Example 5.2.5), so
 # the curve is known exactly: I = I0 + S0 - S + (N/R0) ln(S/S0).
 import numpy as np
 from pathlib import Path

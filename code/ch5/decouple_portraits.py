@@ -1,5 +1,5 @@
 # Figure 5.5.1 -- (a) the decoupled system x' = -x, y' = -2y; (b) the two rooms
-# x' = -2x + y, y' = x - 2y (Example 5.5.4, illustrative rates per hour), whose
+# x' = -2x + y, y' = x - 2y (Example 5.5.7, illustrative rates per hour), whose
 # sum s = x + y and difference d = x - y obey s' = -s and d' = -3d.
 import numpy as np
 from pathlib import Path
@@ -31,7 +31,7 @@ for name, f in systems.items():
                header=",".join(f"x{j},y{j}" for j in range(len(starts))), comments="",
                fmt="%.5f")
 
-# check the formulas of Example 5.5.4 from (x, y) = (1, 0)
+# check the formulas of Example 5.5.7 from (x, y) = (1, 0)
 s = solve_ivp(systems["b"], (0, 6), [1, 0], t_eval=tt, rtol=1e-10, atol=1e-12)
 x = 0.5 * np.exp(-tt) + 0.5 * np.exp(-3 * tt)
 y = 0.5 * np.exp(-tt) - 0.5 * np.exp(-3 * tt)

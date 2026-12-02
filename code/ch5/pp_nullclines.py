@@ -1,4 +1,4 @@
-# Figure 5.2.1 and Examples 5.2.1-5.2.2 -- the nullclines of the predator-prey
+# Figure 5.2.1 and Examples 5.2.1 and 5.2.3 -- the nullclines of the predator-prey
 # system (5.1.2) split the quadrant into four regions; the field at one point
 # of each region shows the turning, counterclockwise around (c/d, a/b).
 import numpy as np
