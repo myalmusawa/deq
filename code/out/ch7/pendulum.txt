@@ -1,0 +1,8 @@
+T0 = 2.0061 s
+  10 deg: T/T0 elliptic 1.00191, numerical 1.00191, series 1.00190
+  30 deg: T/T0 elliptic 1.01741, numerical 1.01741, series 1.01713
+  60 deg: T/T0 elliptic 1.07318, numerical 1.07318, series 1.06854
+  90 deg: T/T0 elliptic 1.18034, numerical 1.18034, series 1.15421
+ 120 deg: T/T0 elliptic 1.37288, numerical 1.37288, series 1.27416
+ 150 deg: T/T0 elliptic 1.76220, numerical 1.76220, series 1.42837
+ 170 deg: T/T0 elliptic 2.43936, numerical 2.43936, series 1.55022

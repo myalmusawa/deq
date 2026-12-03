@@ -1,0 +1,7 @@
+station    531 kHz: C = 374.3 pF
+station    999 kHz: C = 105.8 pF
+station   1602 kHz: C =  41.1 pF
+R =  5.0: bandwidth  3.32 kHz, Q = 301.3, neighbour 9 kHz away gets 0.18 of the current
+R = 13.6: bandwidth  9.02 kHz, Q = 110.8, neighbour 9 kHz away gets 0.45 of the current
+R = 30.0: bandwidth 19.89 kHz, Q =  50.2, neighbour 9 kHz away gets 0.74 of the current
+simulated current 0.0331 A, formula 0.0331 A

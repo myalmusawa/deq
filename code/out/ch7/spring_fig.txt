@@ -1,0 +1,2 @@
+fit rho = 0.1886; straight line through ln(heights): slope -0.1737
+slope over the first three maxima -0.225, over the last three -0.151

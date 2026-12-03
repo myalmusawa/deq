@@ -1,0 +1,5 @@
+resonance: shedding 0.85 Hz, r = 4.23, G = 0.059; resonance needs U = 4.4 m/s
+self-excited: U = 10.0 m/s, damping +0.0168, amplitude after 10 min   0.01 deg
+self-excited: U = 15.0 m/s, damping +0.0000, amplitude after 10 min   1.00 deg
+self-excited: U = 18.8 m/s, damping -0.0127, amplitude after 10 min  44.51 deg
+self-excited: at 42 mph the deck twists at 0.200 Hz, its own frequency

@@ -1,0 +1,2 @@
+beat: envelope period 2 pi/(sqrt5 - 2) = 26.62 s, largest |x| 1.994
+pure resonance: |x| reaches 6.44 by t = 30

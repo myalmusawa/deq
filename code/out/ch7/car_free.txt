@@ -1,0 +1,8 @@
+omega0 = 8.165 rad/s (1.30 Hz), zeta = 0.306, critical c = 4899 N s/m
+rho = 2.500 1/s, omega_d = 7.773 rad/s, period 0.808 s, successive maxima ratio 0.1325
+x = 0.0788 e^(-2.500 t) cos(7.773 t - 0.3112)
+crossings of equilibrium at t = [0.242 0.646 1.05  1.455]
+inside +-5 mm for good after t = 0.952 s, after 2 crossing(s); envelope reaches 5 mm at 1.103 s
+zeta = 0.1: c = 490 N s/m, roots [-0.82+8.12j -0.82-8.12j]
+zeta = 1.0: c = 4899 N s/m, roots [-8.16+0.j -8.16-0.j]
+zeta = 2.0: c = 9798 N s/m, roots [-30.47  -2.19]

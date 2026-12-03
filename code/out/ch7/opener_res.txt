@@ -1,0 +1,7 @@
+zeta = 0.06: peak 8.35 at r = 0.995
+zeta = 0.1: peak 5.03 at r = 0.990
+zeta = 0.15: peak 3.37 at r = 0.975
+zeta = 0.25: peak 2.07 at r = 0.935
+zeta = 0.4: peak 1.36 at r = 0.825
+zeta = 0.7: peak 1.00 at r = 0.140
+zeta = 1.0: peak 1.00 at r = 0.000

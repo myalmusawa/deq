@@ -1,0 +1,6 @@
+critical speed L f0 = 93.6 km/h
+  30 km/h: r = 0.32, body  22.2 mm, formula  22.2 mm
+  60 km/h: r = 0.64, body  30.4 mm, formula  30.4 mm
+  87 km/h: r = 0.93, body  39.3 mm, formula  39.3 mm
+ 120 km/h: r = 1.28, body  25.0 mm, formula  25.0 mm
+ 150 km/h: r = 1.60, body  15.1 mm, formula  15.1 mm

@@ -1,0 +1,6 @@
+time between maxima: [1.1   1.075 1.1   1.05  1.075 1.1   1.05  1.05 ] mean 1.075
+successive ratios: [0.795 0.772 0.809 0.822 0.868 0.862 0.824 0.883]
+fit: equilibrium 0.7106 m, rho = 0.1886 1/s, omega_d = 5.8263
+k = m(omega_d^2 + rho^2) = 18.69 N/m, c = 2 m rho = 0.207 N s/m
+zeta = 0.0324
+rms misfit 5.1 mm
