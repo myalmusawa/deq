@@ -1,0 +1,2 @@
+far: L = 50.0 m, a hump every 6.000 s; body between -39 and 97 mm
+near: L = 6.4 m, a hump every 0.768 s; body between -44 and 112 mm

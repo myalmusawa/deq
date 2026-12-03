@@ -1,0 +1,3 @@
+30 km/h: 0.060 s in the pothole; body down 15.8 mm, impulse model 16.0 mm; largest gap after it 2.57 mm
+60 km/h: 0.030 s in the pothole; body down 7.9 mm, impulse model 8.0 mm; largest gap after it 0.64 mm
+90 km/h: 0.020 s in the pothole; body down 5.3 mm, impulse model 5.3 mm; largest gap after it 0.29 mm

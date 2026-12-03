@@ -1,0 +1,5 @@
+R =  0.0: Delta = s^2 + 0.0100 s + 0.000025; time constants 200, 200 min; tank 2 peaks at 40.219 (t = 232)
+R =  5.0: Delta = s^2 + 0.0200 s + 0.000050; time constants 59, 341 min; tank 2 peaks at 40.241 (t = 158)
+R = 20.0: Delta = s^2 + 0.0500 s + 0.000125; time constants 21, 379 min; tank 2 peaks at 40.261 (t = 102)
+one tank of 2000 m^3: peaks at 40.279
+pothole: body down 8.5 mm, wheel 44.0

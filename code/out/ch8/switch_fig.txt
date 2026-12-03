@@ -1,0 +1,2 @@
+coffee at t = 5: 64.81; reaches 50 at t = 12.63 min on the balcony, 10.01 in the room
+car: x(2) = 0.2279, largest x = 0.2416 at t = 1.57

@@ -1,0 +1,4 @@
+one hump: 0.516 s on it, body up 0.0971 m, down -0.0386 m
+L = 50.0 m, P = 6.000 s: steady motion from the sum -0.0386 to +0.0971; simulated -0.0386 to +0.0971
+L =  6.4 m, P = 0.768 s: steady motion from the sum -0.0439 to +0.1122; simulated -0.0439 to +0.1122
+what is left of a hump after 6 s: 3.1e-07

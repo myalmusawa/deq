@@ -1,0 +1,9 @@
+1                  -> 1/s
+t**3               -> 6/s**4
+exp(-2*t)          -> 1/(s + 2)
+cos(b*t)           -> s/(b**2 + s**2)
+exp(-t)*sin(2*t)   -> 2/((s + 1)**2 + 4)
+t*exp(-3*t)        -> (s + 3)**(-2)
+1/sqrt(t)          -> sqrt(pi)/sqrt(s)
+valve              -> 1/s - exp(-2*s)/s
+at s = 1: numerical 0.864665, formula 1 - e^-2 = 0.864665

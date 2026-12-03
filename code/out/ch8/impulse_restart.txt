@@ -1,0 +1,2 @@
+restart: largest error 5.3e-12; after the second blow |x| <= 9.2e-13
+push of 0.01 s: 1625 steps, largest error 4.9e-03

@@ -1,0 +1,5 @@
+exact: peak 9.950 kg at t = 302
+default steps: 11 steps, largest m 0.000
+  the step sizes: [ 10.  100.  888.9]
+max_step = 1: 1023 steps, largest m 10.137
+split at the switches: largest m 9.950, at t = 1000 0.303 (exact 0.303)

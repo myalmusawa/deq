@@ -1,0 +1,3 @@
+s = 0.5: area 4.0000, 1/s^2 = 4.0000, integrand peaks at t = 1/s = 2.0
+s = 1.0: area 1.0000, 1/s^2 = 1.0000, integrand peaks at t = 1/s = 1.0
+s = 2.0: area 0.2500, 1/s^2 = 0.2500, integrand peaks at t = 1/s = 0.5

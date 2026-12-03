@@ -1,0 +1,5 @@
+Delta(s) coefficients: [9.00e+03 4.95e+05 5.46e+07 2.40e+08 3.20e+09]
+  roots -25.47 +- 71.76i: 12.12 Hz, zeta = 0.33
+  roots -2.03 +- 7.56i: 1.25 Hz, zeta = 0.26
+pothole at 60 km/h: body down 8.5 mm, wheel down 44.1 mm
+the tyre's push changes from -6400 to 7061 N; static load 3237 N
