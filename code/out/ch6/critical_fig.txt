@@ -1,0 +1,4 @@
+k: foam 0.0391, glass wool 0.036, PVC 0.19
+foam6: Bi = 0.77, critical radius 3.9 mm, largest ratio 1.030, back to bare at thickness 2.2 mm; ratio at 8 mm 0.788
+foam15: Bi = 1.92, critical radius 3.9 mm; ratio at 8 mm 0.533
+pvc15: Bi = 0.39, critical radius 19.0 mm, largest ratio 1.313, back to bare at thickness 65.3 mm; ratio at 8 mm 1.298

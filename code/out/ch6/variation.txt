@@ -1,0 +1,5 @@
+W = 1    y_p = t*sin(t) + log(cos(t))*cos(t)    check: 0
+t =  1.0: integral +0.3929255798   solve_ivp +0.3929255798
+t =  2.0: integral +0.8050559767   solve_ivp +0.8050559767
+t =  5.0: integral -0.7822405473   solve_ivp -0.7822405473
+t = 10.0: integral -0.0193477429   solve_ivp -0.0193477429

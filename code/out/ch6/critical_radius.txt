@@ -1,0 +1,7 @@
+foam       k = 0.039: critical radius   3.9 mm
+glass wool k = 0.036: critical radius   3.6 mm
+PVC        k = 0.190: critical radius  19.0 mm
+r1 = 3.0 mm, 7 mm with k = 0.039: 5.7 W bare, 4.6 W insulated (0.82)
+r1 = 7.5 mm, 8 mm with k = 0.039: 14.1 W bare, 7.5 W insulated (0.53)
+r1 = 7.5 mm, 3 mm with k = 0.19: 14.1 W bare, 16.7 W insulated (1.18)
+solve_bvp: 16.69 W per metre, outer surface at 55.30 degrees

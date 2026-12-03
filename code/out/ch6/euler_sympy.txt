@@ -1,0 +1,5 @@
+Eq(y(x), C1/x + C2*x**4)
+Eq(y(x), C1*sin(2*log(x)) + C2*cos(2*log(x)))
+Eq(y(x), C1/x + C2*x - log(x))
+T(r) = log(r**(T1 - T2)*r1**T2/r2**T1)/log(r1/r2)
+mid-wall: 37.76

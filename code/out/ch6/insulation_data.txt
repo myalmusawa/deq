@@ -1,0 +1,7 @@
+elastomeric foam (AF/ArmaFlex Evo)             0  k = 0.0330
+elastomeric foam (AF/ArmaFlex Evo)          17.5  k = 0.0350
+elastomeric foam (AF/ArmaFlex Evo)            45  k = 0.0391
+glass wool (ISOVER Climpipe Section Alu2)     10  k = 0.0330
+glass wool (ISOVER Climpipe Section Alu2)     50  k = 0.0360
+glass wool (ISOVER Climpipe Section Alu2)    100  k = 0.0430
+PVC (Iplex conduit)                               k = 0.1900

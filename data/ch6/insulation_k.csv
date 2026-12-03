@@ -1,0 +1,8 @@
+material,mean_temp_C,k_W_per_mK,source
+elastomeric foam (AF/ArmaFlex Evo),0,0.0330,src:armaflex
+elastomeric foam (AF/ArmaFlex Evo),17.5,0.0350,src:armaflex
+elastomeric foam (AF/ArmaFlex Evo),45,0.0391,src:armaflex
+glass wool (ISOVER Climpipe Section Alu2),10,0.0330,src:isover
+glass wool (ISOVER Climpipe Section Alu2),50,0.0360,src:isover
+glass wool (ISOVER Climpipe Section Alu2),100,0.0430,src:isover
+PVC (Iplex conduit),,0.1900,src:iplex

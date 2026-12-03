@@ -1,0 +1,4 @@
+t = 2: convolution -0.18063, solve_ivp -0.18061
+t = 5: convolution +0.05520, solve_ivp +0.05520
+t = 9: convolution +0.32716, solve_ivp +0.32716
+largest difference: 1.4e-04

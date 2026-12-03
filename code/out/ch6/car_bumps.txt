@@ -1,0 +1,5 @@
+largest difference formula - solve_ivp: 7.7e-12 m
+steady amplitude 0.1387 m
+t = 2 s: |transient| <= 0.0210 m
+t = 4 s: |transient| <= 0.0028 m
+t = 6 s: |transient| <= 0.0004 m

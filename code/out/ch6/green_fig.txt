@@ -1,0 +1,5 @@
+eps = 1.0: peak 0.2085 at t = 1.14, largest gap from g 0.1820
+eps = 0.5: peak 0.2440 at t = 0.82, largest gap from g 0.1374
+eps = 0.1: peak 0.2566 at t = 0.60, largest gap from g 0.0438
+g: peak 0.2571 at t = 0.55
+string: G(s, s) = s(1 - s), largest at s = 0.5: 0.25; uniform load peak 0.125

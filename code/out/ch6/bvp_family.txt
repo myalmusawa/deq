@@ -1,0 +1,4 @@
+y(3.1416) = 0.0: members of the family through it: [-1.0, -0.5, 0.5, 1.0, 1.5]
+y(3.1416) = 1.0: members of the family through it: []
+y(1.5708) = 1.0: members of the family through it: [1.0]
+determinant D = sin(b) for b = pi, pi/2: 0.0 1.0

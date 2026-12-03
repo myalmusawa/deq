@@ -1,0 +1,4 @@
+y'' + y = t sin t:  Eq(y(t), (C1 - t**2/4)*cos(t) + (C2 + t/4)*sin(t))
+car from rest: 3*sin(3*t)/26 - cos(3*t)/13 - 7*exp(-t)*sin(2*t)/52 + exp(-t)*cos(2*t)/13
+steady state: 3*sin(3*t)/26 - cos(3*t)/13   amplitude 0.1387
+y'' + y = sec t: ODE y(t) - sec(t) + Derivative(y(t), (t, 2)) does not match hint nth_linear_constant_coeff_undetermined_coefficients

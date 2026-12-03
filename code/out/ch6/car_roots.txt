@@ -1,0 +1,9 @@
+c = 0.000: roots [-0.+2.2361j  0.-2.2361j]
+c = 2.000: roots [-1.+2.j -1.-2.j]
+c = 4.472: roots [-2.2361 -2.2361]
+c = 6.000: roots [-5. -1.]
+|r| on the arc: from 2.2361 to 2.2361
+slowest term decays fastest at c = 4.47, rate 2.235 per second (sqrt(5) = 2.236)
+c = 2     x(1) = 0.0014 m, x(3) = 0.0041 m, lowest value -0.0208 m
+critical  x(1) = 0.0346 m, x(3) = 0.0009 m, lowest value +0.0000 m
+c = 6     x(1) = 0.0458 m, x(3) = 0.0062 m, lowest value +0.0008 m

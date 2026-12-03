@@ -1,0 +1,4 @@
+c = 0.000: roots [-0.+2.236j  0.-2.236j], x(0) = 0.100, largest residual 3.3e-04
+c = 2.000: roots [-1.+2.j -1.-2.j], x(0) = 0.100, largest residual 1.3e-04
+c = 4.472: roots [-2.236 -2.236], x(0) = 0.100, largest residual 2.7e-04
+c = 6.000: roots [-5. -1.], x(0) = 0.100, largest residual 5.4e-04

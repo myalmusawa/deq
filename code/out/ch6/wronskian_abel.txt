@@ -1,0 +1,4 @@
+L[y1] = 0    L[y2] = 0
+Wronskian: t**3
+Abel's formula from t = 1: t**3
+y(1) = 2, y'(1) = 1: {c1: 2, c2: -3}   y = -3*t**2*log(t) + 2*t**2
