@@ -1,1 +1,1 @@
-segments: 57
+segments: 49
