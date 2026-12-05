@@ -1,0 +1,9 @@
+brine 0.55 Mm^3/day at 72.7 g/L, load 18 kt/day
+steady excess (g/L): [0.865 0.22  0.055]  stored: 44 kt
+time constants (h): [ 3.1 11.9 43.7]
+after a shutdown the near zone is below 10 % in 28 h
+ue = 0.002: near zone 7.26 g/L
+ue = 0.005: near zone 3.25 g/L
+ue = 0.01: near zone 1.69 g/L
+ue = 0.05: near zone 0.35 g/L
+coral limit: 4.0 g/L above ambient

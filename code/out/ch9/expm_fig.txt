@@ -1,0 +1,3 @@
+h = 150: Euler at the last step 42.00
+h = 250: Euler at the last step -124.82
+tank 3 peaks at 0.271 when t = 355 min

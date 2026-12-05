@@ -1,0 +1,6 @@
+two rooms            stable node
+car, c = 2           stable spiral
+pendulum at the top  saddle
+tilted centre        centre
+spirals of 3.4       unstable spiral
+random matrices where the two answers differ: 0

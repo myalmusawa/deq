@@ -1,0 +1,4 @@
+saddle T = 0.0 D = -1.0 eigenvalues [ 1.+0.j -1.+0.j]
+node T = -4.0 D = 3.0 eigenvalues [-1.+0.j -3.+0.j]
+spiral T = -0.6 D = 1.09 eigenvalues [-0.3+1.j -0.3-1.j]
+centre T = 0.0 D = 1.0 eigenvalues [0.+1.j 0.-1.j]

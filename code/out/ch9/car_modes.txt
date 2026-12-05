@@ -1,0 +1,3 @@
+lambda = -25.47 + 71.76i: 12.12 Hz, zeta = 0.33; wheel/body 15.47, phase 116 deg
+lambda = -2.03 + 7.56i: 1.25 Hz, zeta = 0.26; wheel/body 0.12, phase 30 deg
+trace -55.0 = sum of eigenvalues -55.0

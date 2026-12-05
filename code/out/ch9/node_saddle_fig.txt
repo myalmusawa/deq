@@ -1,0 +1,3 @@
+lake eigenvalues [-0.0414 -0.1988] slopes [ 0.6551 -0.6551]
+pend eigenvalues [ 3.1321 -3.1321] slopes [ 3.1321 -3.1321]
+to stop at the top from phi = 0.1: omega0 = -0.313

@@ -1,0 +1,5 @@
+c(600) by expm: [41.8193 41.5298 41.1889]
+largest difference from P e^{Dt} P^-1: 2.498001805406602e-16
+h = 150: tank 3 at t = 3000: expm 41.9993, Euler 42.0000
+h = 250: tank 3 at t = 3000: expm 41.9993, Euler -124.8155
+100 min after a unit pulse into tank 1: [0.565 0.32  0.097]
