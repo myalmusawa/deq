@@ -1,6 +1,6 @@
 # Table 1.1.1 and Figure 1.1.2 -- REAL readings of a cooling cup of coffee.
 # Source: "Project 1: Measuring Temperature & Newton's Law of Cooling -- Coffee Experiment Data",
-# course data sheet, https://ndsu.edu/pubweb/~susancoo/pastcourses_unl_materials/project1_coffee_data.pdf
+# course data sheet, https://server.math.umanitoba.ca/~coopers5/pastcourses_unl_materials/project1_coffee_data.pdf
 # The readings below are copied exactly as published (whole degrees Fahrenheit, room 71 F), so the book
 # keeps its own copy if the link disappears. We convert to Celsius.
 # To use your own (or your students') readings instead: fill MY_t, MY_T (Celsius) and MY_Ta.
