@@ -1,2 +1,0 @@
-resonance model: G peak 49.1 at U = 4.4 m/s; G at 18.8 m/s = 0.059
-self-excited model: amplitudes after 10 min ['0.007', '1.000', '44.511']

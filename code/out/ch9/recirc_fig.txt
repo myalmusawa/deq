@@ -1,0 +1,4 @@
+R = 0: tank 3 reaches 41 at 535 min, within 0.1 of 42 after 1259 min
+R = 1: tank 3 reaches 41 at 515 min, within 0.1 of 42 after 1343 min
+R = 5: tank 3 reaches 41 at 471 min, within 0.1 of 42 after 1526 min
+one tank of 3000 m^3: within 0.1 after 1797 min

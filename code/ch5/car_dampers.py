@@ -1,7 +1,7 @@
-# Figures 5.3.1 and 5.3.2 -- the car after the bump, x'' + c x' + 5x = 0 with
-# x(0) = 0.1 m, v(0) = 0 (illustrative values of Example 1.3.3), as the system
-# x' = v, v' = -5x - c v, for three dampers: none (c = 0), worn (c = 2) and
-# strong (c = 6). Time curves, and phase portraits with field and orbits.
+# Figure 5.3.1 -- the car after the bump, x'' + c x' + 5x = 0 with x(0) = 0.1 m,
+# v(0) = 0 (illustrative values of Example 1.3.3), as the system x' = v,
+# v' = -5x - c v, for three dampers: none (c = 0), worn (c = 2) and strong
+# (c = 6). The time curves x(t), and when the body settles.
 import numpy as np
 from pathlib import Path
 from scipy.integrate import solve_ivp
@@ -17,7 +17,7 @@ def car(c):
     return lambda t, u: [u[1], -k * u[0] - c * u[1]]
 
 
-# 1) x(t) from the bump, for 8 seconds
+# x(t) from the bump, for 8 seconds
 t = np.linspace(0, 8, 801)
 cols = [t]
 for name, c in dampers.items():
@@ -34,29 +34,7 @@ np.savetxt(DATA / "car_dampers_t.csv", np.column_stack(cols), delimiter=",",
 print(f"without damper the period is 2 pi / sqrt(5) = {2 * np.pi / np.sqrt(k):.3f} s")
 print(f"with c = 2 the zeros of x come every pi/2 = {np.pi / 2:.3f} s")
 
-# 2) phase portraits in the window |x| <= 0.15, |v| <= 0.35
-#    field arrows 0.22 cm long on panels 4.3 cm wide and 3.8 cm high
-p = 4.3 / 0.3, 3.8 / 0.7                  # cm per metre, cm per (m/s)
-xx, vv = np.meshgrid(np.linspace(-0.135, 0.135, 9), np.linspace(-0.315, 0.315, 9))
-starts = [(0.1, 0.0), (-0.1, 0.0), (0.05, 0.0), (0.0, 0.3), (0.0, -0.3)]
-for name, c in dampers.items():
-    f, g = car(c)(0, [xx, vv])
-    n = np.hypot(f * p[0], g * p[1])
-    n[n == 0] = 1
-    du, dv = 0.22 * f / n, 0.22 * g / n                # 0.22 cm on the page
-    np.savetxt(DATA / f"car_field_{name}.csv",
-               np.c_[(xx - du / 2).ravel(), (vv - dv / 2).ravel(), du.ravel(), dv.ravel()],
-               delimiter=",", header="x,v,u,w", comments="", fmt="%.6f")
-    tt = np.linspace(0, 12, 2401)
-    orb = []
-    for x0, v0 in starts:
-        s = solve_ivp(car(c), (0, 12), [x0, v0], t_eval=tt, rtol=1e-10, atol=1e-12)
-        orb += [s.y[0], s.y[1]]
-    np.savetxt(DATA / f"car_orbits_{name}.csv", np.column_stack(orb), delimiter=",",
-               header=",".join(f"x{j},v{j}" for j in range(len(starts))),
-               comments="", fmt="%.6f")
-
-# The figures as the book draws them, with English labels (see code/deqplot.py).
+# The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from deqplot import *
 fig, ax = figure("5.3.1", size=(6.6, 3.8))
@@ -70,12 +48,3 @@ ax.set(xlim=(0, 8), ylim=(-0.11, 0.11), xlabel="$t$ (s)", ylabel="$x$ (m)")
 left(ax)
 show(fig)
 
-fig, ax = figure("5.3.2", 1, 3, size=(10, 3.6))
-for a, (name, c) in zip(ax, dampers.items()):
-    field(a, DATA / f"car_field_{name}.csv", color=GRAY)
-    o = read(DATA / f"car_orbits_{name}.csv")
-    for j in range(len(starts)):
-        a.plot(o[f"x{j}"], o[f"v{j}"], color=CAR, lw=1.3)
-    a.set(xlim=(-0.15, 0.15), ylim=(-0.35, 0.35), title=f"$c={c:g}$", xlabel="$x$", ylabel="$v$")
-    middle(a)
-show(fig)

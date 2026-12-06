@@ -1,0 +1,1 @@
+self-excited model: amplitudes after 10 min ['0.007', '1.000', '44.511']

@@ -3,6 +3,7 @@ coffee_rates.py
 coffee_rates_fig.py
 classify_odes.py
 minus_y2_family.py
+one_over_x_fig.py
 hyperbola.py
 coffee_family.py
 eliminate_constants.py
@@ -16,5 +17,7 @@ euler_coffee_fig.py
 coffee_ivp_sympy.py
 logistic_rate.py
 logistic_analysis.py
-jazan_population_fig.py
+jazan_census_fig.py
+jazan_revised_fig.py
+jazan_nationality_fig.py
 jazan_malthus.py

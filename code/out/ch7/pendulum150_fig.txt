@@ -1,0 +1,1 @@
+150 degrees: period 3.535 s, linear model 2.006 s

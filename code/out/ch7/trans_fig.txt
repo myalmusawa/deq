@@ -1,0 +1,5 @@
+zeta = 0.1: T peak 5.123 at r = 0.990; T(sqrt 2) = 1.000
+zeta = 0.2: T peak 2.734 at r = 0.965; T(sqrt 2) = 1.000
+zeta = 0.306: T peak 1.967 at r = 0.930; T(sqrt 2) = 1.000
+zeta = 0.5: T peak 1.468 at r = 0.855; T(sqrt 2) = 1.000
+zeta = 1.0: T peak 1.155 at r = 0.705; T(sqrt 2) = 1.000

@@ -1,0 +1,1 @@
+string: G(s, s) = s(1 - s), largest at s = 0.5: 0.25; uniform load peak 0.125

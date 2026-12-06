@@ -1,0 +1,2 @@
+Shuqaiq 3: the near zone passes 4.0 g/L below ue = 0.0040 m/s
+with Shuqaiq 4: the near zone passes 4.0 g/L below ue = 0.0077 m/s

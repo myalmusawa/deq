@@ -1,0 +1,1 @@
+eigenvalues a day [-0.0414 -0.1988]  slopes [ 0.6551 -0.6551]

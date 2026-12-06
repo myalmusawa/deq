@@ -1,17 +1,6 @@
 none   : peak on day  24.4 with  2339 ill; infected in a year  8928
 keep04 : peak on day  57.0 with   637 ill; infected in a year  5839
 temp08 : peak on day 104.6 with  2323 ill; infected in a year  8922
-p = 0.0: infected in a year   8928
-p = 0.1: infected in a year   8536
-p = 0.2: infected in a year   7972
-p = 0.3: infected in a year   7133
-p = 0.4: infected in a year   5839
-p = 0.5: infected in a year   3743
-p = 0.6: infected in a year    409
-p = 0.7: infected in a year     40
-p = 0.8: infected in a year     20
-p = 0.9: infected in a year     13
-threshold 1 - 1/R0 = 0.60
 model tail: I halves every 4.7 days (rate 0.146 per day = g - b S_inf = 0.146)
 2024 data, Example 4.5.2: halves every 1.85 months, about 56 days
 S0 = 4000 + 400: S ends at 3615, 385 below 4000; 785 fell ill (2 nu = 800)

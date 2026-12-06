@@ -1,0 +1,2 @@
+period 12.42 h: ratios [0.475 0.256 0.149]
+period 24.00 h: ratios [0.691 0.519 0.42 ]

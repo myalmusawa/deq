@@ -1,2 +1,0 @@
-hard spring: T/T0 = 0.9646 at A = 0.1, 0.7753 at A = 0.3
-150 degrees: period 3.535 s, linear model 2.006 s

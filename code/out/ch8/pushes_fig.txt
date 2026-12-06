@@ -1,0 +1,3 @@
+eps = 1.0: largest gap from g on [0, 6] = 0.1820
+eps = 0.5: largest gap from g on [0, 6] = 0.1374
+eps = 0.1: largest gap from g on [0, 6] = 0.0438

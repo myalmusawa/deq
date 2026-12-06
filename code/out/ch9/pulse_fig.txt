@@ -1,0 +1,2 @@
+after 100 min: [0.565 0.32  0.097]
+tank 3 peaks at 0.271 when t = 355 min

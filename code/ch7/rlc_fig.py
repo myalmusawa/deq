@@ -1,4 +1,4 @@
-# Figure 7.3.1 (b) -- the current in a series RLC circuit tuned to 999 kHz
+# Figure 7.3.2 -- the current in a series RLC circuit tuned to 999 kHz
 # (L = 240 microhenry, illustrative), as a fraction of its largest value R/Z,
 # against the frequency of the incoming signal, for R = 5, 13.6 and 30 ohms.
 import numpy as np
@@ -20,7 +20,7 @@ np.savetxt(DATA / "rlc_response.csv", np.c_[cols].T, delimiter=",",
 # The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from deqplot import *
-fig, ax = figure("7.3.1", 1, 1, size=(6, 3.4))
+fig, ax = figure("7.3.2", 1, 1, size=(6, 3.4))
 for c, lab, col in zip(cols[1:], ("R = 5", "R = 13.6", "R = 30"),
                        (TANK, CAR, ORANGE)):
     ax.plot(cols[0], c, color=col, lw=1.4, label=lab)

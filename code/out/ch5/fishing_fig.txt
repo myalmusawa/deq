@@ -1,0 +1,2 @@
+fishing e = 0.2: period 8.63 years; means over a cycle x = 1400.0, y = 400.0 (Volterra: 1400, 400); predator share 22.2%
+   prey between 728 and 2396, predators between 218 and 663

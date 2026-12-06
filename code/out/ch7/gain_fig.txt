@@ -1,0 +1,5 @@
+zeta = 0.1: G peak 5.025 at r = 0.990
+zeta = 0.2: G peak 2.552 at r = 0.959
+zeta = 0.306: G peak 1.716 at r = 0.902
+zeta = 0.5: G peak 1.155 at r = 0.707
+zeta = 1.0: G peak 1.000 at r = 0.000

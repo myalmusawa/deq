@@ -1,4 +1,5 @@
-# Section 7.1: free motion of the quarter car m x'' + c x' + k x = 0 with
+# Figure 7.1.1 and Section 7.1: free motion of the quarter car
+# m x'' + c x' + k x = 0 with
 # m = 300 kg, k = 20000 N/m, c = 1500 N s/m (values from vehicle-dynamics notes,
 # see the data sources), released from x(0) = 0.075 m at rest (a hump's height).
 import numpy as np
@@ -28,36 +29,17 @@ n_cross = int(np.sum(zeros < last))
 print(f"inside +-5 mm for good after t = {last:.3f} s, "
       f"after {n_cross} crossing(s); envelope reaches 5 mm at "
       f"{np.log(R / 0.005) / rho:.3f} s")
-cols = [t, x, R * np.exp(-rho * t)]
-for z in (0.1, 1.0, 2.0):                     # the same car with other dampers
-    cz = 2 * z * np.sqrt(m * k)
-    r = np.roots([m, cz, k])
-    if z < 1:
-        a, b = -r[0].real, abs(r[0].imag)
-        cols.append(x0 * np.exp(-a * t) * (np.cos(b * t) + a / b * np.sin(b * t)))
-    elif z == 1:
-        cols.append(x0 * (1 + w0 * t) * np.exp(-w0 * t))
-    else:
-        r1, r2 = sorted(r.real)[::-1]          # r2 < r1 < 0
-        cols.append(x0 * (-r2 * np.exp(r1 * t) + r1 * np.exp(r2 * t)) / (r1 - r2))
-    print(f"zeta = {z}: c = {cz:.0f} N s/m, roots {np.round(r, 2)}")
-np.savetxt(DATA / "car_free.csv", np.c_[cols].T, delimiter=",",
-           header="t,x,env,z01,z1,z2", comments="", fmt="%.6f")
+np.savetxt(DATA / "car_free.csv", np.c_[t, x, R * np.exp(-rho * t)],
+           delimiter=",", header="t,x,env", comments="", fmt="%.6f")
 
 # The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from deqplot import *
-fig, (a, b) = figure("7.1.1", 1, 2, size=(9, 3.4))
+fig, a = figure("7.1.1", 1, 1, size=(5.5, 3.4))
 a.plot(t, 1000 * x, color=CAR, lw=1.6)
-a.plot(t, 1000 * cols[2], color=GRAY, ls="--", lw=1)
-a.plot(t, -1000 * cols[2], color=GRAY, ls="--", lw=1)
+a.plot(t, 1000 * R * np.exp(-rho * t), color=GRAY, ls="--", lw=1)
+a.plot(t, -1000 * R * np.exp(-rho * t), color=GRAY, ls="--", lw=1)
 a.axhspan(-5, 5, color=GRAY, alpha=0.2)
 a.set(xlabel="t (s)", ylabel="x (mm)", xlim=(0, 2))
-for col, lab, cl in zip(cols[3:], ("zeta = 0.1", "zeta = 1", "zeta = 2"),
-                        (ORANGE, TANK, GRAY)):
-    b.plot(t, 1000 * col, color=cl, lw=1.4, label=lab)
-b.plot(t, 1000 * x, color=CAR, lw=1.4, label="zeta = 0.31")
-b.set(xlabel="t (s)", ylabel="x (mm)", xlim=(0, 3))
-b.legend(fontsize=8, frameon=False)
-left(a); left(b)
+left(a)
 show(fig)

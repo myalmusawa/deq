@@ -1,0 +1,3 @@
+k = 0.0866 per hour, tau = 11.54 h, 3 tau = 34.6 h = 4.33 half-lives
+infusion rate R = 30.3 mg/h, loading dose V C = 350 mg
+infusion alone after 24 h: 8.75 mg/L

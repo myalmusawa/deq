@@ -9,7 +9,8 @@ variation.py
 euler_sympy.py
 pipe_wall.py
 green_car.py
-green_fig.py
+pulses_fig.py
+string_fig.py
 insulation_data.py
 critical_radius.py
 critical_fig.py

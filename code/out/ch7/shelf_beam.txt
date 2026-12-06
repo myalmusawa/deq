@@ -1,5 +1,0 @@
-E = 8.55 GPa, I = 1.667e-07 m^4, EI = 1425 N m^2
-simply supported: largest sag 4.65 mm (5wL^4/384EI = 4.65 mm)
-cantilever: tip sag 44.61 mm (wL^4/8EI)
-largest bending stress 2.65 MPa (white pine breaks in bending near 59 MPa)
-dowel: Euler load 663 N (weight of 68 kg), crushing load 10.4 kN; equal when L = 0.252 m

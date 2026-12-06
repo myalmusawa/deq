@@ -1,0 +1,1 @@
+on (0, oo): largest |y' + y^2| = 1.5e-03 (numerical derivative)

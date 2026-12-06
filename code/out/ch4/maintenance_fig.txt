@@ -1,0 +1,2 @@
+c(160) in plan B = 32.00;  39 kg/m^3 reached: plan A 737.8 min, plan B 575.9 min, saving 161.9 min
+rate just before and after t = 160 in plan B: 0.0400, 0.0400

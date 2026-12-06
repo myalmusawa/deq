@@ -1,0 +1,1 @@
+fit: equilibrium 0.7106 m, amplitude -0.2201 m, rho = 0.1886, omega_d = 5.8263

@@ -1,5 +1,0 @@
-c(160) in plan B = 32.00;  39 kg/m^3 reached: plan A 737.8 min, plan B 575.9 min, saving 161.9 min
-rate just before and after t = 160 in plan B: 0.0400, 0.0400
-k = 0.0866 per hour, tau = 11.54 h, 3 tau = 34.6 h = 4.33 half-lives
-infusion rate R = 30.3 mg/h, loading dose V C = 350 mg
-infusion alone after 24 h: 8.75 mg/L

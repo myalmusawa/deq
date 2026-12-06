@@ -1,0 +1,4 @@
+4-hour pulse: peak 41.398; back within 0.1 of 40 at t = 767.5
+pulse of  30 min raises the tank by 0.279 (2 d/tau = 0.30)
+pulse of  60 min raises the tank by 0.518 (2 d/tau = 0.60)
+pulse of 240 min raises the tank by 1.398 (2 d/tau = 2.40)

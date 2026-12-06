@@ -1,8 +1,6 @@
-# Figures 4.2.1 and 4.2.2, and the numbers of Section 4.2.
+# Figure 4.2.1 and the numbers of Section 4.2:
 #  - fraction of carbon-14 left, F = e^(-t/tau), tau = 5730 / ln 2 (half-life 5730 +- 40, Godwin 1962);
-#  - charcoal from a Farasan shell midden, conventional radiocarbon age 4707 +- 31 (Hausmann et al. 2019, OxA-28385);
-#  - ages found by Arnold and Libby (1949) for wood of known age (data/ch4/arnold_libby_1949.csv),
-#    recomputed with their constants: living wood 12.5 counts/min per gram, half-life 5720 years.
+#  - charcoal from a Farasan shell midden, conventional radiocarbon age 4707 +- 31 (Hausmann et al. 2019, OxA-28385).
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -25,13 +23,6 @@ print(f"40000-year sample with 1% modern carbon: F {Ft:.4f} -> {Fm:.4f}, apparen
       f" {tau * np.log(1 / Fm):.0f};  ceiling {tau * np.log(100):.0f}")
 print(f"bacteria doubling every 20 min: after 10 h {2**30:.3g} cells; after 48 h {2.0**144:.3g}"
       f" cells, {2.0**144 * 1e-15:.3g} kg = {2.0**144 * 1e-15 / 5.97e24:.0f} Earth masses")
-
-d = pd.read_csv(DATA / "arnold_libby_1949.csv", comment="#")
-tauL = 5720 / ln2
-found = tauL * np.log(12.5 / d["activity"])
-err = tauL * d["activity_err"] / d["activity"]
-np.savetxt(DATA / "libby_found.csv", np.c_[d["known_age"], d["known_err"], found, err],
-           delimiter=",", header="known,known_err,found,found_err", comments="", fmt="%.1f")
 
 # The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -59,15 +50,3 @@ for x in ax:
     left(x)
 show(fig)
 
-# Figure 4.2.2: ages from radiocarbon against known ages (Libby's checks)
-fig, ax = figure("4.2.2", size=(5.6, 4.4))
-d = read(DATA / "libby_found.csv")
-ax.plot([0, 5500], [0, 5500], color="0.6", ls="--", lw=1)
-ax.errorbar(d["known"], d["found"], xerr=d["known_err"], yerr=d["found_err"], fmt="o", color=TEAL, ms=4,
-            ecolor=TEAL, elinewidth=0.8, capsize=0)
-ax.text(1450, 1020, "tree rings", color=ORANGE, fontsize=8, va="top")
-ax.text(5300, 5250, "perfect agreement", color="0.5", fontsize=8, ha="right", va="bottom", rotation=37)
-ax.set(xlim=(0, 5500), ylim=(0, 5500), xticks=range(0, 5001, 1000), yticks=range(0, 5001, 1000),
-       xlabel="known age", ylabel="computed age")
-left(ax)
-show(fig)

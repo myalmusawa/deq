@@ -1,0 +1,1 @@
+dowel: Euler load 663 N (weight of 68 kg), crushing load 10.4 kN; equal when L = 0.252 m

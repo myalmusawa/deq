@@ -1,0 +1,2 @@
+eigenvalues [ 3.1321 -3.1321]  slopes [ 3.1321 -3.1321]
+to stop at the top from phi = 0.1: omega0 = -0.313

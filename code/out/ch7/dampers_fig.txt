@@ -1,0 +1,4 @@
+zeta = 0.10: c = 490 N s/m, roots [-0.82+8.12j -0.82-8.12j], lowest x = -54.7 mm
+zeta = 0.31: c = 1500 N s/m, roots [-2.5+7.77j -2.5-7.77j], lowest x = -27.3 mm
+zeta = 1.00: c = 4899 N s/m, roots [-8.16+0.j -8.16-0.j], lowest x = 0.0 mm
+zeta = 2.00: c = 9798 N s/m, roots [-30.47  -2.19], lowest x = 0.1 mm

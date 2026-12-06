@@ -2,8 +2,8 @@
 # S' = -b(t) S I, I' = b(t) S I - g I for a town of N = 10000 with the illustrative
 # values of Section 5.1 (g = 0.2 per day, b = 5e-5, R0 = b N / g = 2.5), started
 # from (S, I) = (9990, 10). Spraying multiplies b by (1 - p) while it lasts.
-# (a) I(t) without spraying, with p = 0.4 for good, and with p = 0.8 for 60 days.
-# (b) the people infected within a year when p is kept for good, against p.
+# I(t) without spraying, with p = 0.4 for good, and with p = 0.8 for 60 days;
+# then the tail of the wave (step 5) and the threshold theorem (further reading).
 import numpy as np
 from pathlib import Path
 from scipy.integrate import solve_ivp
@@ -45,15 +45,6 @@ cols = [cases["none"][0]] + [c[2] for c in cases.values()]
 np.savetxt(DATA / "dengue_spray_I.csv", np.column_stack(cols), delimiter=",",
            header="t,none,keep04,temp08", comments="", fmt="%.3f")
 
-ps = np.round(np.arange(0, 0.901, 0.025), 3)
-tot = [summary(*run(p))[2] for p in ps]
-np.savetxt(DATA / "dengue_spray_final.csv", np.c_[ps, tot], delimiter=",",
-           header="p,infected", comments="", fmt="%.4f")
-for p, n in zip(ps, tot):
-    if abs(p * 40 - round(p * 40)) < 1e-9 and round(p * 40) % 4 == 0:
-        print(f"p = {p:.1f}: infected in a year {n:6.0f}")
-print(f"threshold 1 - 1/R0 = {1 - g / (b * N):.2f}")
-
 # Step 5: the tail of the wave without spraying, against the 2024 data (Example 4.5.2)
 t, S, I = cases["none"]
 late = (t > 60) & (t < 90)
@@ -71,17 +62,14 @@ for nu in (400, 200):
 # The figure as the book draws it, with English labels (see code/deqplot.py).
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from deqplot import *
-fig, ax = figure("5.6.1", 1, 2, size=(10, 3.8))
+fig, a = figure("5.6.1", 1, 1, size=(5.5, 3.6))
 t = cases["none"][0]
 for (name, c), col, lab in zip(cases.items(), (EPID, TEAL, ORANGE),
-                               ("no spraying", "p = 0.4 for good", "p = 0.8 for 60 days")):
-    ax[0].plot(t, c[2], color=col, lw=1.8, label=lab)
-ax[0].axvspan(0, 60, color="0.9")
-ax[0].set(xlim=(0, 200), ylim=(0, 2500), xlabel="day", ylabel="ill, I")
-ax[0].legend(fontsize=8, frameon=False)
-left(ax[0])
-ax[1].plot(ps, tot, "o-", color=EPID, ms=3)
-ax[1].axvline(0.6, color=GRAY, ls="--")
-ax[1].set(xlim=(0, 0.9), ylim=(0, 9500), xlabel="p", ylabel="infected in a year")
-left(ax[1])
+                               ("no spraying", "p = 0.4 for good",
+                                "p = 0.8 for 60 days")):
+    a.plot(t, c[2], color=col, lw=1.8, label=lab)
+a.axvspan(0, 60, color="0.9")
+a.set(xlim=(0, 200), ylim=(0, 2500), xlabel="day", ylabel="ill, I")
+a.legend(fontsize=8, frameon=False)
+left(a)
 show(fig)
