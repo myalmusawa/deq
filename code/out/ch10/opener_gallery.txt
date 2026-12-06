@@ -1,0 +1,4 @@
+pendulum 11 trajectories
+limited 4 trajectories
+compete 13 trajectories
+vdpol 4 trajectories

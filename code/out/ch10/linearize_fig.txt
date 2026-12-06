@@ -1,0 +1,2 @@
+start (1200, 333.3): least prey, model 915.0, linear 907.5
+start (1000, 900.0): least prey, model 267.7, linear -335.3
